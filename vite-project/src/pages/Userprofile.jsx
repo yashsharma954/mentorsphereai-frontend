@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { GraduationCap, FileText, UserPlus, MessageCircle } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { useAuth } from "../context/AuthContext";
-import { getUserById } from "../api/auth";
+import { getUserById } from "../api/Auth";
 import { getMyConnections, getSentRequests, sendConnectionRequest } from "../api/connections";
 
 export default function UserProfile() {
@@ -97,7 +97,7 @@ export default function UserProfile() {
           </div>
           <p className="font-medium text-sm mt-3" style={{ color: "var(--ms-ink)" }}>{profile.fullName}</p>
           <p className="text-xs flex items-center justify-center gap-1 mt-0.5 capitalize" style={{ color: "var(--ms-ink-soft)" }}>
-            <GraduationCap size={12} /> {profile.role}
+            <GraduationCap size={12} /> {profile.Role}
             {profile.branch ? ` · ${profile.branch}` : profile.company ? ` · ${profile.company}` : profile.companyName ? ` · ${profile.companyName}` : ""}
           </p>
 
@@ -135,7 +135,7 @@ export default function UserProfile() {
           )}
         </div>
 
-        {/* Right — bio, role-specific info, skills, resume */}
+        {/* Right — bio, Role-specific info, skills, resume */}
         <div className="md:col-span-2 space-y-6">
           {profile.bio && (
             <div
@@ -153,19 +153,19 @@ export default function UserProfile() {
           >
             <h2 className="font-display text-lg font-medium mb-4" style={{ color: "var(--ms-ink)" }}>Details</h2>
             <div className="grid sm:grid-cols-2 gap-3 text-sm">
-              {profile.role === "student" && (
+              {profile.Role === "student" && (
                 <>
                   <p><span style={{ color: "var(--ms-ink-soft)" }}>Branch: </span>{profile.branch || "—"}</p>
                   <p><span style={{ color: "var(--ms-ink-soft)" }}>Year: </span>{profile.year || "—"}</p>
                 </>
               )}
-              {profile.role === "mentor" && (
+              {profile.Role === "mentor" && (
                 <>
                   <p><span style={{ color: "var(--ms-ink-soft)" }}>Company: </span>{profile.company || "—"}</p>
                   <p><span style={{ color: "var(--ms-ink-soft)" }}>Experience: </span>{profile.experience || "—"}</p>
                 </>
               )}
-              {profile.role === "recruiter" && (
+              {profile.Role === "recruiter" && (
                 <>
                   <p><span style={{ color: "var(--ms-ink-soft)" }}>Company: </span>{profile.companyName || "—"}</p>
                   <p><span style={{ color: "var(--ms-ink-soft)" }}>Designation: </span>{profile.designation || "—"}</p>

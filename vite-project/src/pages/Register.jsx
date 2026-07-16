@@ -3,7 +3,7 @@
 // import { GraduationCap, User, Briefcase, Award, Mail, Lock } from "lucide-react";
 // import DotGrid from "../components/DotGrid";
 
-// const roles = [
+// const Roles = [
 //   { value: "student", label: "Student", icon: User },
 //   { value: "mentor", label: "Mentor / Alumni", icon: Award },
 //   { value: "recruiter", label: "Recruiter", icon: Briefcase },
@@ -11,7 +11,7 @@
 
 // export default function Register() {
 //   const navigate = useNavigate();
-//   const [form, setForm] = useState({ name: "", email: "", password: "", role: "student" });
+//   const [form, setForm] = useState({ name: "", email: "", password: "", Role: "student" });
 //   const [error, setError] = useState("");
 //   const [loading, setLoading] = useState(false);
 
@@ -24,8 +24,8 @@
 //     setError("");
 //     setLoading(true);
 //     try {
-//       // TODO: replace with real API call once backend auth route is ready
-//       // await axios.post("/api/auth/register", form);
+//       // TODO: replace with real API call once backend Auth route is ready
+//       // await axios.post("/api/Auth/register", form);
 //       await new Promise((r) => setTimeout(r, 500)); // placeholder
 //       navigate("/login");
 //     } catch (err) {
@@ -119,14 +119,14 @@
 //             <div>
 //               <label className="text-sm font-medium" style={{ color: "var(--ms-ink)" }}>I am joining as</label>
 //               <div className="grid grid-cols-3 gap-2 mt-2">
-//                 {roles.map((r) => {
+//                 {Roles.map((r) => {
 //                   const Icon = r.icon;
-//                   const active = form.role === r.value;
+//                   const active = form.Role === r.value;
 //                   return (
 //                     <button
 //                       type="button"
 //                       key={r.value}
-//                       onClick={() => setForm({ ...form, role: r.value })}
+//                       onClick={() => setForm({ ...form, Role: r.value })}
 //                       className="flex flex-col items-center gap-1.5 py-3 rounded-md border text-xs font-medium transition-colors"
 //                       style={{
 //                         borderColor: active ? "var(--ms-amber-dark)" : "var(--ms-border)",
@@ -171,9 +171,9 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GraduationCap, User, Briefcase, Award, Mail, Lock } from "lucide-react";
 import DotGrid from "../components/DotGrid";
-import { registerUser } from "../api/auth";
+import { registerUser } from "../api/Auth";
 
-const roles = [
+const Roles = [
   { value: "student", label: "Student", icon: User },
   { value: "mentor", label: "Mentor / Alumni", icon: Award },
   { value: "recruiter", label: "Recruiter", icon: Briefcase },
@@ -181,7 +181,7 @@ const roles = [
 
 export default function Register() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ name: "", email: "", password: "", role: "student" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", Role: "student" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -198,7 +198,7 @@ export default function Register() {
         fullName: form.name, // backend "fullName" expect karta hai, form field "name" hai
         email: form.email,
         password: form.password,
-        role: form.role,
+        Role: form.Role,
       });
       alert(" succesfully register ho gya ha ")
       navigate("/login");
@@ -294,14 +294,14 @@ export default function Register() {
             <div>
               <label className="text-sm font-medium" style={{ color: "var(--ms-ink)" }}>I am joining as</label>
               <div className="grid grid-cols-3 gap-2 mt-2">
-                {roles.map((r) => {
+                {Roles.map((r) => {
                   const Icon = r.icon;
-                  const active = form.role === r.value;
+                  const active = form.Role === r.value;
                   return (
                     <button
                       type="button"
                       key={r.value}
-                      onClick={() => setForm({ ...form, role: r.value })}
+                      onClick={() => setForm({ ...form, Role: r.value })}
                       className="flex flex-col items-center gap-1.5 py-3 rounded-md border text-xs font-medium transition-colors"
                       style={{
                         borderColor: active ? "var(--ms-amber-dark)" : "var(--ms-border)",

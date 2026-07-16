@@ -15,7 +15,7 @@ import {
   Bell,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
-import { searchUsers } from "../api/auth";
+import { searchUsers } from "../api/Auth";
 import { sendConnectionRequest } from "../api/connections";
 import { getNotifications, markAsRead, markAllAsRead } from "../api/notifications";
 
@@ -172,7 +172,7 @@ export default function DashboardLayout({ children, searchPlaceholder = "Search 
         </div>
         <nav className="flex-1 px-3 space-y-1">
           {navItems
-            .filter((item) => !item.hideFor?.includes(user?.role))
+            .filter((item) => !item.hideFor?.includes(user?.Role))
             .map((item) => {
             const Icon = item.icon;
             const active = location.pathname === item.path;
@@ -251,7 +251,7 @@ export default function DashboardLayout({ children, searchPlaceholder = "Search 
                       >
                         <p className="text-sm font-medium" style={{ color: "var(--ms-ink)" }}>{person.fullName}</p>
                         <p className="text-xs capitalize" style={{ color: "var(--ms-ink-soft)" }}>
-                          {person.role} {person.branch ? `· ${person.branch}` : person.company ? `· ${person.company}` : ""}
+                          {person.Role} {person.branch ? `· ${person.branch}` : person.company ? `· ${person.company}` : ""}
                         </p>
                       </div>
                       <button

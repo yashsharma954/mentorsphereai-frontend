@@ -135,7 +135,7 @@ export default function Resources() {
             Notes and study material shared by mentors and peers.
           </p>
         </div>
-        {user?.role !== "recruiter" && (
+        {user?.Role !== "recruiter" && (
           <button
             onClick={() => setShowUploadForm((prev) => !prev)}
             className="flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium shrink-0"
@@ -210,7 +210,7 @@ export default function Resources() {
                 const person = getOtherPerson(c, user?._id);
                 return (
                   <option key={c._id} value={person._id}>
-                    {person.fullName} ({person.role})
+                    {person.fullName} ({person.Role})
                   </option>
                 );
               })}

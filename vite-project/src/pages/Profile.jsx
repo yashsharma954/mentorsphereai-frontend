@@ -174,7 +174,7 @@ import { useState, useRef } from "react";
 import { Upload, X, GraduationCap } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { useAuth } from "../context/AuthContext";
-import { updateProfile, updateAvatar, updateResume } from "../api/auth";
+import { updateProfile, updateAvatar, updateResume } from "../api/Auth";
 
 export default function Profile() {
   const { user, setUser } = useAuth();
@@ -297,7 +297,7 @@ export default function Profile() {
           </div>
           <p className="font-medium text-sm mt-3" style={{ color: "var(--ms-ink)" }}>{user?.fullName}</p>
           <p className="text-xs flex items-center justify-center gap-1 mt-0.5 capitalize" style={{ color: "var(--ms-ink-soft)" }}>
-            <GraduationCap size={12} /> {user?.role} {user?.branch ? `· ${user.branch}` : ""}
+            <GraduationCap size={12} /> {user?.Role} {user?.branch ? `· ${user.branch}` : ""}
           </p>
 
           <input
@@ -340,7 +340,7 @@ export default function Profile() {
             </div>
 
             {/* Role ke hisaab se alag fields — student/mentor/recruiter */}
-            {user?.role === "student" && (
+            {user?.Role === "student" && (
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium" style={{ color: "var(--ms-ink)" }}>Branch</label>
@@ -365,7 +365,7 @@ export default function Profile() {
               </div>
             )}
 
-            {user?.role === "mentor" && (
+            {user?.Role === "mentor" && (
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium" style={{ color: "var(--ms-ink)" }}>Company</label>
@@ -390,7 +390,7 @@ export default function Profile() {
               </div>
             )}
 
-            {user?.role === "recruiter" && (
+            {user?.Role === "recruiter" && (
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium" style={{ color: "var(--ms-ink)" }}>Company name</label>

@@ -18,8 +18,8 @@
 //     setError("");
 //     setLoading(true);
 //     try {
-//       // TODO: replace with real API call once backend auth route is ready
-//       // const res = await axios.post("/api/auth/login", form);
+//       // TODO: replace with real API call once backend Auth route is ready
+//       // const res = await axios.post("/api/Auth/login", form);
 //       // localStorage.setItem("token", res.data.token);
 //       await new Promise((r) => setTimeout(r, 500)); // placeholder
 //       navigate("/dashboard");

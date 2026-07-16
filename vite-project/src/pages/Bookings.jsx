@@ -18,7 +18,7 @@ function getOtherPerson(connection, myId) {
 
 export default function Bookings() {
   const { user, setUser } = useAuth();
-  const isMentor = user?.role === "mentor";
+  const isMentor = user?.Role === "mentor";
 
   const [myBookings, setMyBookings] = useState([]);
   const [loadingBookings, setLoadingBookings] = useState(true);
@@ -56,7 +56,7 @@ export default function Bookings() {
       .then((res) => {
         const mentors = res.data.data
           .map((c) => getOtherPerson(c, user?._id))
-          .filter((p) => p?.role === "mentor");
+          .filter((p) => p?.Role === "mentor");
         setMentorConnections(mentors);
       })
       .catch(() => {});
@@ -190,7 +190,7 @@ export default function Bookings() {
         </>
       )}
 
-      {/* Upcoming sessions — dono roles ke liye */}
+      {/* Upcoming sessions — dono Roles ke liye */}
       <h2 className="font-display text-lg font-medium mt-4 mb-3" style={{ color: "var(--ms-ink)" }}>
         Upcoming sessions
       </h2>

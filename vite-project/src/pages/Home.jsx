@@ -51,13 +51,13 @@ const testimonials = [
     quote:
       "I found a senior from my own branch who'd already cracked the interviews I was scared of. That specificity is what generic LinkedIn advice never gives you.",
     name: "Sample Student",
-    role: "3rd Year, CSE",
+    Role: "3rd Year, CSE",
   },
   {
     quote:
       "As an alumnus, MentorSphere made it easy to give back in 30-minute slots instead of open-ended commitments. Low effort, real impact.",
     name: "Sample Alumnus",
-    role: "Software Engineer, Batch of 2021",
+    Role: "Software Engineer, Batch of 2021",
   },
 ];
 
@@ -187,7 +187,7 @@ export default function Home() {
                   "{t.quote}"
                 </p>
                 <p className="font-medium text-sm mt-4" style={{ color: "var(--ms-ink)" }}>{t.name}</p>
-                <p className="text-xs" style={{ color: "var(--ms-ink-soft)" }}>{t.role}</p>
+                <p className="text-xs" style={{ color: "var(--ms-ink-soft)" }}>{t.Role}</p>
               </div>
             ))}
           </div>

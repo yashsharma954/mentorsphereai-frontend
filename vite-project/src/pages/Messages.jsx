@@ -41,7 +41,7 @@ export default function Messages() {
         return {
           id: person?._id,
           name: person?.fullName,
-          role: person?.role,
+          Role: person?.Role,
           avatar: person?.avatar,
           lastMessage: existingConvo?.lastMessage || "Say hello 👋",
           lastMessageAt: existingConvo?.lastMessageAt,

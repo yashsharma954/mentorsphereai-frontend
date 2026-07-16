@@ -122,7 +122,7 @@ export default function Dashboard() {
                 </div>
                 <div>
                   <p className="font-medium text-sm" style={{ color: "var(--ms-ink)" }}>{person?.fullName}</p>
-                  <p className="text-xs capitalize" style={{ color: "var(--ms-ink-soft)" }}>{person?.role}</p>
+                  <p className="text-xs capitalize" style={{ color: "var(--ms-ink-soft)" }}>{person?.Role}</p>
                 </div>
               </div>
             );

@@ -3,11 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { GraduationCap, Search as SearchIcon } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
 import { useAuth } from "../context/AuthContext";
-import { searchUsers } from "../api/auth";
+import { searchUsers } from "../api/Auth";
 import { sendConnectionRequest } from "../api/connections";
 
-const roleOptions = [
-  { value: "", label: "All roles" },
+const RoleOptions = [
+  { value: "", label: "All Roles" },
   { value: "student", label: "Students" },
   { value: "mentor", label: "Mentors" },
   { value: "recruiter", label: "Recruiters" },
@@ -17,7 +17,7 @@ export default function Discover() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [filters, setFilters] = useState({ role: "", branch: "", skills: "", name: "" });
+  const [filters, setFilters] = useState({ Role: "", branch: "", skills: "", name: "" });
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -28,7 +28,7 @@ export default function Discover() {
     setError("");
     try {
       const params = {};
-      if (filters.role) params.role = filters.role;
+      if (filters.Role) params.Role = filters.Role;
       if (filters.branch) params.branch = filters.branch;
       if (filters.skills) params.skills = filters.skills;
       if (filters.name) params.name = filters.name;
@@ -78,12 +78,12 @@ export default function Discover() {
           />
         </div>
         <select
-          value={filters.role}
-          onChange={(e) => setFilters({ ...filters, role: e.target.value })}
+          value={filters.Role}
+          onChange={(e) => setFilters({ ...filters, Role: e.target.value })}
           className="px-3 py-2 rounded-md border text-sm outline-none focus:ring-2"
           style={{ borderColor: "var(--ms-border)" }}
         >
-          {roleOptions.map((r) => (
+          {RoleOptions.map((r) => (
             <option key={r.value} value={r.value}>{r.label}</option>
           ))}
         </select>
@@ -132,7 +132,7 @@ export default function Discover() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium truncate" style={{ color: "var(--ms-ink)" }}>{u.fullName}</p>
                   <p className="text-xs capitalize truncate" style={{ color: "var(--ms-ink-soft)" }}>
-                    {u.role} {u.branch ? `· ${u.branch}` : u.company ? `· ${u.company}` : u.companyName ? `· ${u.companyName}` : ""}
+                    {u.Role} {u.branch ? `· ${u.branch}` : u.company ? `· ${u.company}` : u.companyName ? `· ${u.companyName}` : ""}
                   </p>
                 </div>
               </div>

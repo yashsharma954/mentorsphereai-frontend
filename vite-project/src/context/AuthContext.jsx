@@ -3,7 +3,7 @@ import {
   loginUser as loginApi,
   logoutUser as logoutApi,
   getCurrentUser,
-} from "../api/auth";
+} from "../api/Auth";
 
 const AuthContext = createContext(null);
 

@@ -148,7 +148,7 @@ export default function Connections() {
                       {person?.fullName || "Unknown user"}
                     </p>
                     <p className="text-xs capitalize" style={{ color: "var(--ms-ink-soft)" }}>
-                      {person?.role} {person?.branch ? `· ${person.branch}` : person?.company ? `· ${person.company}` : ""}
+                      {person?.Role} {person?.branch ? `· ${person.branch}` : person?.company ? `· ${person.company}` : ""}
                     </p>
                   </div>
                 </div>
