@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { CalendarCheck, Clock, Video, Plus, X } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import {
   addAvailableSlot,
   removeAvailableSlot,
@@ -17,7 +17,7 @@ function getOtherPerson(connection, myId) {
 }
 
 export default function Bookings() {
-  const { user, setUser } = useauth();
+  const { user, setUser } = useAuth();
   const isMentor = user?.Role === "mentor";
 
   const [myBookings, setMyBookings] = useState([]);

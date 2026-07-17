@@ -14,7 +14,7 @@ import {
   UserPlus,
   Bell,
 } from "lucide-react";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { searchUsers } from "../api/auth";
 import { sendConnectionRequest } from "../api/connections";
 import { getNotifications, markAsRead, markAllAsRead } from "../api/notifications";
@@ -42,7 +42,7 @@ const navItems = [
 export default function DashboardLayout({ children, searchPlaceholder = "Search mentors by branch or skill…" }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useauth();
+  const { user, logout } = useAuth();
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);

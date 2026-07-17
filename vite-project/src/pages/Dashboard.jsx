@@ -2,13 +2,13 @@ import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Users, MessageCircle, CalendarCheck, FileText, GraduationCap } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { getMyConnections, getPendingRequests } from "../api/connections";
 import { getMyBookings } from "../api/bookings";
 import { getPublicResources, getSharedResources } from "../api/resources";
 
 export default function Dashboard() {
-  const { user } = useauth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const firstName = user?.fullName?.split(" ")[0];
 

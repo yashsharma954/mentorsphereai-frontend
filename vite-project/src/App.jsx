@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-import { authProvider } from "./context/AuthContext";
+import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -16,7 +16,7 @@ import NotFound from "./pages/NotFound";
 
 function App() {
   return (
-    <authProvider>
+    <AuthProvider>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/Login" element={<Login />} />
@@ -34,7 +34,7 @@ function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </authProvider>
+    </AuthProvider>
   );
 }
 

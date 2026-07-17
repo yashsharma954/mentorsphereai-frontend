@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { GraduationCap, FileText, UserPlus, MessageCircle } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { getUserById } from "../api/auth";
 import { getMyConnections, getSentRequests, sendConnectionRequest } from "../api/connections";
 
 export default function Userprofile() {
   const { userId } = useParams();
   const navigate = useNavigate();
-  const { user: currentUser } = useauth();
+  const { user: currentUser } = useAuth();
 
   const [Profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);

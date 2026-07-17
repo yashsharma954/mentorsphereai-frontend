@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Send, MessageCircle } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import {
   sendMessage as sendMessageApi,
   getConversation,
@@ -15,7 +15,7 @@ function getOtherPerson(connection, myId) {
 }
 
 export default function Messages() {
-  const { user } = useauth();
+  const { user } = useAuth();
   const [contacts, setContacts] = useState([]); // Connections + conversations merged
   const [activeId, setActiveId] = useState(null);
   const [Messages, setMessages] = useState([]);

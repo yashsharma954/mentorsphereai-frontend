@@ -124,11 +124,11 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GraduationCap, Mail, Lock } from "lucide-react";
 import Dotgrid from "../components/Dotgrid";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
   const navigate = useNavigate();
-  const { Login } = useauth();
+  const { Login } = useAuth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);

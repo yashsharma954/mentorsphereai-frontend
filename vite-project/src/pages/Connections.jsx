@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Users, Check, X, GraduationCap } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import {
   respondToConnectionRequest,
   getMyConnections,
@@ -19,7 +19,7 @@ function getOtherPerson(connection, myId) {
 }
 
 export default function Connections() {
-  const { user } = useauth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Active");
   const [list, setList] = useState([]);

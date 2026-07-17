@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { FileText, Download, Upload, Lock, Share2 } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import {
   uploadResource,
   getPublicResources,
@@ -18,7 +18,7 @@ function getOtherPerson(connection, myId) {
 }
 
 export default function Resources() {
-  const { user } = useauth();
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState("Public Library");
   const [Resources, setResources] = useState([]);
   const [loading, setLoading] = useState(true);

@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { GraduationCap, Search as SearchIcon } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { searchUsers } from "../api/auth";
 import { sendConnectionRequest } from "../api/connections";
 
@@ -14,7 +14,7 @@ const RoleOptions = [
 ];
 
 export default function Discover() {
-  const { user } = useauth();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   const [filters, setFilters] = useState({ Role: "", branch: "", skills: "", name: "" });

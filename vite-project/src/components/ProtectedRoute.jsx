@@ -1,8 +1,8 @@
 import { Navigate } from "react-router-dom";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 
 export default function ProtectedRoute({ children }) {
-  const { user, loading } = useauth();
+  const { user, loading } = useAuth();
 
   if (loading) {
     // auth check chal raha hai — flash of Login page rokne ke liye simple loading state

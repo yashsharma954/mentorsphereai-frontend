@@ -173,11 +173,11 @@
 import { useState, useRef } from "react";
 import { Upload, X, GraduationCap } from "lucide-react";
 import DashboardLayout from "../components/DashboardLayout";
-import { useauth } from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
 import { updateProfile, updateAvatar, updateResume } from "../api/auth";
 
 export default function Profile() {
-  const { user, setUser } = useauth();
+  const { user, setUser } = useAuth();
 
   const [form, setForm] = useState({
     bio: user?.bio || "",
