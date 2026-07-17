@@ -1,6 +1,6 @@
-// Decorative dot-grid pattern — represents the network of connections
+// Decorative dot-grid pattern — represents the network of Connections
 // (students, mentors, alumni) underlying the platform.
-export default function dotgrid({ className = "", opacity = 0.15 }) {
+export default function Dotgrid({ className = "", opacity = 0.15 }) {
   return (
     <svg className={className} aria-hidden="true">
       <defs>

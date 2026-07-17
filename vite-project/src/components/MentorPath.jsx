@@ -1,6 +1,6 @@
 // Signature element: a dotted path connecting a Junior node to a Mentor node,
 // representing the guided connection at the core of MentorSphere.
-export default function mentorpath({ className = "" }) {
+export default function MentorPath({ className = "" }) {
   return (
     <svg
       viewBox="0 0 600 60"

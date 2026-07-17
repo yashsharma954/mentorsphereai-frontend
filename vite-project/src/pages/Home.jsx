@@ -9,8 +9,8 @@ import {
   Mail,
   Globe,
 } from "lucide-react";
-import dotgrid from "../components/dotgrid";
-import mentorpath from "../components/mentorpath";
+import Dotgrid from "../components/Dotgrid";
+import MentorPath from "../components/MentorPath";
 
 const features = [
   {
@@ -71,11 +71,11 @@ export default function home() {
           MentorSphere
         </span>
         <div className="flex items-center gap-6">
-          <Link to="/login" className="text-sm font-medium" style={{ color: "var(--ms-ink-soft)" }}>
+          <Link to="/Login" className="text-sm font-medium" style={{ color: "var(--ms-ink-soft)" }}>
             Log in
           </Link>
           <Link
-            to="/register"
+            to="/Register"
             className="text-sm font-medium px-4 py-2 rounded-md shadow-sm"
             style={{ backgroundColor: "var(--ms-ink)", color: "#fff" }}
           >
@@ -86,7 +86,7 @@ export default function home() {
 
       {/* Hero — gradient band with dot-grid texture */}
       <section className="relative overflow-hidden" style={{ background: "var(--ms-gradient)" }}>
-        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+        <Dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
         <div className="relative max-w-6xl mx-auto px-8 pt-20 pb-24">
           <p className="font-mono text-xs tracking-widest uppercase mb-4" style={{ color: "var(--ms-amber)" }}>
             College ka apna mentorship platform
@@ -104,14 +104,14 @@ export default function home() {
 
           <div className="flex flex-wrap gap-4 mt-8">
             <Link
-              to="/register"
+              to="/Register"
               className="px-6 py-3 rounded-md font-medium flex items-center gap-2 shadow-lg"
               style={{ backgroundColor: "var(--ms-amber)", color: "var(--ms-ink)" }}
             >
               Get started free <ArrowRight size={18} />
             </Link>
             <Link
-              to="/login"
+              to="/Login"
               className="px-6 py-3 rounded-md font-medium border text-white"
               style={{ borderColor: "rgba(255,255,255,0.3)" }}
             >
@@ -167,7 +167,7 @@ export default function home() {
           })}
         </div>
 
-        <mentorpath className="w-full max-w-md h-12 mt-14 mx-auto" />
+        <MentorPath className="w-full max-w-md h-12 mt-14 mx-auto" />
       </section>
 
       {/* Testimonials */}
@@ -199,13 +199,13 @@ export default function home() {
 
       {/* CTA band */}
       <section className="relative overflow-hidden" style={{ background: "var(--ms-gradient)" }}>
-        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.1} />
+        <Dotgrid className="absolute inset-0 w-full h-full" opacity={0.1} />
         <div className="relative max-w-6xl mx-auto px-8 py-16 text-center">
           <h2 className="font-display text-3xl font-semibold text-white">
             Ready to find your mentor?
           </h2>
           <Link
-            to="/register"
+            to="/Register"
             className="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-md font-medium"
             style={{ backgroundColor: "var(--ms-amber)", color: "var(--ms-ink)" }}
           >
@@ -231,7 +231,7 @@ export default function home() {
             <ul className="space-y-2" style={{ color: "#9AA3B5" }}>
               <li>Find a mentor</li>
               <li>Book a session</li>
-              <li>resources</li>
+              <li>Resources</li>
             </ul>
           </div>
           <div>

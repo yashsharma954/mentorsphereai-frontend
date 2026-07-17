@@ -1,18 +1,18 @@
 import api from "./axios";
 
 export const uploadResource = (formData) =>
-  api.post("/resources/upload", formData, {
+  api.post("/Resources/upload", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
 
-export const getPublicresources = (params = {}) =>
-  api.get("/resources/public", { params });
+export const getPublicResources = (params = {}) =>
+  api.get("/Resources/public", { params });
 
 export const shareResourceWithUser = (resourceId, targetUserId) =>
-  api.post(`/resources/${resourceId}/share`, { targetUserId });
+  api.post(`/Resources/${resourceId}/share`, { targetUserId });
 
-export const getSharedresources = () => api.get("/resources/shared");
+export const getSharedResources = () => api.get("/Resources/shared");
 
-export const deleteResource = (resourceId) => api.delete(`/resources/${resourceId}`);
+export const deleteResource = (resourceId) => api.delete(`/Resources/${resourceId}`);
 
-export const downloadResource = (resourceId) => api.get(`/resources/${resourceId}/download`);
+export const downloadResource = (resourceId) => api.get(`/Resources/${resourceId}/download`);

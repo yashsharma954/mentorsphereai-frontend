@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { GraduationCap, Search as SearchIcon } from "lucide-react";
-import dashboardlayout from "../components/dashboardlayout";
-import { useauth } from "../context/authcontext";
+import DashboardLayout from "../components/DashboardLayout";
+import { useauth } from "../context/AuthContext";
 import { searchUsers } from "../api/auth";
 import { sendConnectionRequest } from "../api/connections";
 
@@ -13,7 +13,7 @@ const RoleOptions = [
   { value: "recruiter", label: "Recruiters" },
 ];
 
-export default function discover() {
+export default function Discover() {
   const { user } = useauth();
   const navigate = useNavigate();
 
@@ -47,7 +47,7 @@ export default function discover() {
   }, [fetchUsers]);
 
   async function handleConnect(e, targetUserId) {
-    e.stopPropagation(); // card click (view profile) trigger na ho
+    e.stopPropagation(); // card click (view Profile) trigger na ho
     try {
       await sendConnectionRequest({ receiverId: targetUserId });
       setConnectedIds((prev) => [...prev, targetUserId]);
@@ -57,9 +57,9 @@ export default function discover() {
   }
 
   return (
-    <dashboardlayout searchPlaceholder="Search mentors by branch or skill…">
+    <DashboardLayout searchPlaceholder="Search mentors by branch or skill…">
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        discover
+        Discover
       </h1>
       <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
         Browse students, mentors, and recruiters on the platform.
@@ -148,6 +148,6 @@ export default function discover() {
           ))}
         </div>
       )}
-    </dashboardlayout>
+    </DashboardLayout>
   );
 }

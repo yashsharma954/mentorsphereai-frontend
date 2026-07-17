@@ -1,7 +1,7 @@
 // import { useState } from "react";
 // import { Link, useNavigate } from "react-router-dom";
 // import { GraduationCap, User, Briefcase, Award, Mail, Lock } from "lucide-react";
-// import dotgrid from "../components/dotgrid";
+// import Dotgrid from "../components/Dotgrid";
 
 // const Roles = [
 //   { value: "student", label: "Student", icon: User },
@@ -9,7 +9,7 @@
 //   { value: "recruiter", label: "Recruiter", icon: Briefcase },
 // ];
 
-// export default function register() {
+// export default function Register() {
 //   const navigate = useNavigate();
 //   const [form, setForm] = useState({ name: "", email: "", password: "", Role: "student" });
 //   const [error, setError] = useState("");
@@ -25,9 +25,9 @@
 //     setLoading(true);
 //     try {
 //       // TODO: replace with real API call once backend auth route is ready
-//       // await axios.post("/api/auth/register", form);
+//       // await axios.post("/api/auth/Register", form);
 //       await new Promise((r) => setTimeout(r, 500)); // placeholder
-//       navigate("/login");
+//       navigate("/Login");
 //     } catch (err) {
 //       setError("Something went wrong. Please try again.");
 //     } finally {
@@ -39,7 +39,7 @@
 //     <div className="min-h-screen grid md:grid-cols-2">
 //       {/* Left — gradient panel, hidden on mobile */}
 //       <div className="hidden md:flex relative overflow-hidden items-center justify-center order-2 md:order-1" style={{ background: "var(--ms-gradient)" }}>
-//         <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+//         <Dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
 //         <div className="relative max-w-sm px-10 text-center">
 //           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
 //           <h2 className="font-display text-2xl font-semibold text-white mt-6">
@@ -156,7 +156,7 @@
 
 //           <p className="text-sm mt-6 text-center" style={{ color: "var(--ms-ink-soft)" }}>
 //             Already have an account?{" "}
-//             <Link to="/login" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
+//             <Link to="/Login" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
 //               Log in
 //             </Link>
 //           </p>
@@ -170,8 +170,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GraduationCap, User, Briefcase, Award, Mail, Lock } from "lucide-react";
-import dotgrid from "../components/dotgrid";
-import { registerUser } from "../api/auth";
+import Dotgrid from "../components/Dotgrid";
+import { RegisterUser } from "../api/auth";
 
 const Roles = [
   { value: "student", label: "Student", icon: User },
@@ -179,7 +179,7 @@ const Roles = [
   { value: "recruiter", label: "Recruiter", icon: Briefcase },
 ];
 
-export default function register() {
+export default function Register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "", Role: "student" });
   const [error, setError] = useState("");
@@ -194,14 +194,14 @@ export default function register() {
     setError("");
     setLoading(true);
     try {
-      await registerUser({
+      await RegisterUser({
         fullName: form.name, // backend "fullName" expect karta hai, form field "name" hai
         email: form.email,
         password: form.password,
         Role: form.Role,
       });
-      alert(" succesfully register ho gya ha ")
-      navigate("/login");
+      alert(" succesfully Register ho gya ha ")
+      navigate("/Login");
     } catch (err) {
       // Backend ApiError format: { message: "..." }
       setError(err.response?.data?.message || "Something went wrong. Please try again.");
@@ -214,7 +214,7 @@ export default function register() {
     <div className="min-h-screen grid md:grid-cols-2">
       {/* Left — gradient panel, hidden on mobile */}
       <div className="hidden md:flex relative overflow-hidden items-center justify-center order-2 md:order-1" style={{ background: "var(--ms-gradient)" }}>
-        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+        <Dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
         <div className="relative max-w-sm px-10 text-center">
           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
           <h2 className="font-display text-2xl font-semibold text-white mt-6">
@@ -331,7 +331,7 @@ export default function register() {
 
           <p className="text-sm mt-6 text-center" style={{ color: "var(--ms-ink-soft)" }}>
             Already have an account?{" "}
-            <Link to="/login" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
+            <Link to="/Login" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
               Log in
             </Link>
           </p>

@@ -1,24 +1,24 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Users, Check, X, GraduationCap } from "lucide-react";
-import dashboardlayout from "../components/dashboardlayout";
-import { useauth } from "../context/authcontext";
+import DashboardLayout from "../components/DashboardLayout";
+import { useauth } from "../context/AuthContext";
 import {
   respondToConnectionRequest,
-  getMyconnections,
+  getMyConnections,
   getPendingRequests,
   getSentRequests,
 } from "../api/connections";
 
 const tabs = ["Active", "Pending Requests", "Sent Requests"];
 
-// Backend "Active" connections mein requester/receiver dono populated aate hain —
+// Backend "Active" Connections mein requester/receiver dono populated aate hain —
 // isse pata chalta hai ki dusra insaan (jo main nahi hoon) kaun hai
 function getOtherPerson(connection, myId) {
   return connection.requester?._id === myId ? connection.receiver : connection.requester;
 }
 
-export default function connections() {
+export default function Connections() {
   const { user } = useauth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Active");
@@ -32,13 +32,13 @@ export default function connections() {
     setError("");
     try {
       let res;
-      if (activeTab === "Active") res = await getMyconnections();
+      if (activeTab === "Active") res = await getMyConnections();
       else if (activeTab === "Pending Requests") res = await getPendingRequests();
       else res = await getSentRequests();
 
       setList(res.data.data);
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to load connections");
+      setError(err.response?.data?.message || "Failed to load Connections");
     } finally {
       setLoading(false);
     }
@@ -62,12 +62,12 @@ export default function connections() {
   }
 
   return (
-    <dashboardlayout>
+    <DashboardLayout>
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        connections
+        Connections
       </h1>
       <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
-        Manage your mentorship connections and requests.
+        Manage your mentorship Connections and requests.
       </p>
 
       {/* Tabs */}
@@ -187,6 +187,6 @@ export default function connections() {
           })
         )}
       </div>
-    </dashboardlayout>
+    </DashboardLayout>
   );
 }

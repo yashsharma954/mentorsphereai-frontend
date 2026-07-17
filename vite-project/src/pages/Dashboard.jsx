@@ -1,39 +1,39 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Users, MessageCircle, CalendarCheck, FileText, GraduationCap } from "lucide-react";
-import dashboardlayout from "../components/dashboardlayout";
-import { useauth } from "../context/authcontext";
-import { getMyconnections, getPendingRequests } from "../api/connections";
-import { getMybookings } from "../api/bookings";
-import { getPublicresources, getSharedresources } from "../api/resources";
+import DashboardLayout from "../components/DashboardLayout";
+import { useauth } from "../context/AuthContext";
+import { getMyConnections, getPendingRequests } from "../api/connections";
+import { getMyBookings } from "../api/bookings";
+import { getPublicResources, getSharedResources } from "../api/resources";
 
-export default function dashboard() {
+export default function Dashboard() {
   const { user } = useauth();
   const navigate = useNavigate();
   const firstName = user?.fullName?.split(" ")[0];
 
-  const [connections, setconnections] = useState([]);
+  const [Connections, setConnections] = useState([]);
   const [pendingCount, setPendingCount] = useState(0);
   const [upcomingCount, setUpcomingCount] = useState(0);
-  const [resourcesCount, setresourcesCount] = useState(0);
+  const [ResourcesCount, setResourcesCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchStats() {
       try {
-        const [connRes, pendingRes, bookingsRes, publicRes, sharedRes] = await Promise.all([
-          getMyconnections(),
+        const [connRes, pendingRes, BookingsRes, publicRes, sharedRes] = await Promise.all([
+          getMyConnections(),
           getPendingRequests(),
-          getMybookings(),
-          getPublicresources(),
-          getSharedresources(),
+          getMyBookings(),
+          getPublicResources(),
+          getSharedResources(),
         ]);
-        setconnections(connRes.data.data);
+        setConnections(connRes.data.data);
         setPendingCount(pendingRes.data.data.length);
-        setUpcomingCount(bookingsRes.data.data.filter((b) => b.status === "confirmed").length);
-        setresourcesCount(publicRes.data.data.length + sharedRes.data.data.length);
+        setUpcomingCount(BookingsRes.data.data.filter((b) => b.status === "confirmed").length);
+        setResourcesCount(publicRes.data.data.length + sharedRes.data.data.length);
       } catch (err) {
-        console.error("Failed to load dashboard stats:", err.response?.data || err.message);
+        console.error("Failed to load Dashboard stats:", err.response?.data || err.message);
       } finally {
         setLoading(false);
       }
@@ -42,10 +42,10 @@ export default function dashboard() {
   }, []);
 
   const stats = [
-    { icon: Users, color: "var(--ms-amber)", label: "Active connections", value: loading ? "…" : connections.length },
+    { icon: Users, color: "var(--ms-amber)", label: "Active Connections", value: loading ? "…" : Connections.length },
     { icon: MessageCircle, color: "var(--ms-sage)", label: "Pending requests", value: loading ? "…" : pendingCount },
     { icon: CalendarCheck, color: "var(--ms-amber)", label: "Upcoming sessions", value: loading ? "…" : upcomingCount },
-    { icon: FileText, color: "var(--ms-sage)", label: "resources", value: loading ? "…" : resourcesCount },
+    { icon: FileText, color: "var(--ms-sage)", label: "Resources", value: loading ? "…" : ResourcesCount },
   ];
 
   function getOtherPerson(connection) {
@@ -53,7 +53,7 @@ export default function dashboard() {
   }
 
   return (
-    <dashboardlayout>
+    <DashboardLayout>
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
         Welcome back{firstName ? `, ${firstName}` : ""}
       </h1>
@@ -90,14 +90,14 @@ export default function dashboard() {
         >
           <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
         </div>
-      ) : connections.length === 0 ? (
+      ) : Connections.length === 0 ? (
         <div
           className="mt-6 p-10 rounded-lg border text-center"
           style={{ backgroundColor: "var(--ms-surface)", borderColor: "var(--ms-border)" }}
         >
           <Users size={28} className="mx-auto" style={{ color: "var(--ms-ink-soft)" }} />
           <p className="font-display text-lg mt-3" style={{ color: "var(--ms-ink)" }}>
-            No connections yet
+            No Connections yet
           </p>
           <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
             Search for a mentor by branch or skills to send your first request.
@@ -105,7 +105,7 @@ export default function dashboard() {
         </div>
       ) : (
         <div className="mt-6 space-y-3">
-          {connections.slice(0, 5).map((connection) => {
+          {Connections.slice(0, 5).map((connection) => {
             const person = getOtherPerson(connection);
             return (
               <div
@@ -127,11 +127,11 @@ export default function dashboard() {
               </div>
             );
           })}
-          <Link to="/connections" className="text-sm font-medium" style={{ color: "var(--ms-amber-dark)" }}>
-            View all connections →
+          <Link to="/Connections" className="text-sm font-medium" style={{ color: "var(--ms-amber-dark)" }}>
+            View all Connections →
           </Link>
         </div>
       )}
-    </dashboardlayout>
+    </DashboardLayout>
   );
 }

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   GraduationCap,
-  Layoutdashboard,
+  LayoutDashboard,
   Compass,
   Users,
   MessageCircle,
@@ -14,32 +14,32 @@ import {
   UserPlus,
   Bell,
 } from "lucide-react";
-import { useauth } from "../context/authcontext";
+import { useauth } from "../context/AuthContext";
 import { searchUsers } from "../api/auth";
-import { sendConnectionRequest } from "../api/connections";
+import { sendConnectionRequest } from "../api/Connections";
 import { getNotifications, markAsRead, markAllAsRead } from "../api/notifications";
 
 // Notification type ke hisaab se kis page pe le jaana hai
 const notificationRoutes = {
-  connection_request: "/connections",
-  connection_accepted: "/connections",
-  new_message: "/messages",
-  booking_confirmed: "/bookings",
-  booking_cancelled: "/bookings",
-  resource_shared: "/resources",
+  connection_request: "/Connections",
+  connection_accepted: "/Connections",
+  new_message: "/Messages",
+  booking_confirmed: "/Bookings",
+  booking_cancelled: "/Bookings",
+  resource_shared: "/Resources",
 };
 
 const navItems = [
-  { label: "dashboard", icon: Layoutdashboard, path: "/dashboard" },
-  { label: "discover", icon: Compass, path: "/discover" },
-  { label: "connections", icon: Users, path: "/connections" },
-  { label: "messages", icon: MessageCircle, path: "/messages" },
-  { label: "resources", icon: FileText, path: "/resources" },
-  { label: "bookings", icon: CalendarCheck, path: "/bookings", hideFor: ["recruiter"] },
-  { label: "profile", icon: UserCircle, path: "/profile" },
+  { label: "Dashboard", icon: LayoutDashboard, path: "/Dashboard" },
+  { label: "Discover", icon: Compass, path: "/Discover" },
+  { label: "Connections", icon: Users, path: "/Connections" },
+  { label: "Messages", icon: MessageCircle, path: "/Messages" },
+  { label: "Resources", icon: FileText, path: "/Resources" },
+  { label: "Bookings", icon: CalendarCheck, path: "/Bookings", hideFor: ["recruiter"] },
+  { label: "Profile", icon: UserCircle, path: "/Profile" },
 ];
 
-export default function dashboardlayout({ children, searchPlaceholder = "Search mentors by branch or skill…" }) {
+export default function DashboardLayout({ children, searchPlaceholder = "Search mentors by branch or skill…" }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useauth();
@@ -66,7 +66,7 @@ export default function dashboardlayout({ children, searchPlaceholder = "Search 
 
   async function handleLogout() {
     await logout();
-    navigate("/login");
+    navigate("/Login");
   }
 
   async function loadNotifications() {
@@ -74,7 +74,7 @@ export default function dashboardlayout({ children, searchPlaceholder = "Search 
       const res = await getNotifications();
       setNotifications(res.data.data);
     } catch (err) {
-      // Silent fail — notification load fail hone se poora dashboard nahi rukna chahiye
+      // Silent fail — notification load fail hone se poora Dashboard nahi rukna chahiye
     }
   }
 

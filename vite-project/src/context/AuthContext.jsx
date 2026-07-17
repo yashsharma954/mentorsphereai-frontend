@@ -1,11 +1,11 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import {
-  loginUser as loginApi,
+  LoginUser as LoginApi,
   logoutUser as logoutApi,
   getCurrentUser,
 } from "../api/auth";
 
-const authcontext = createContext(null);
+const AuthContext = createContext(null);
 
 export function authProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -18,7 +18,7 @@ export function authProvider({ children }) {
         const res = await getCurrentUser();
         setUser(res.data.data);
       } catch (err) {
-        setUser(null); // 401 aayega agar login nahi hai — yeh normal hai
+        setUser(null); // 401 aayega agar Login nahi hai — yeh normal hai
       } finally {
         setLoading(false);
       }
@@ -26,8 +26,8 @@ export function authProvider({ children }) {
     checkauth();
   }, []);
 
-  async function login(email, password) {
-    const res = await loginApi({ email, password });
+  async function Login(email, password) {
+    const res = await LoginApi({ email, password });
     setUser(res.data.data.user);
     return res.data.data.user;
   }
@@ -41,14 +41,14 @@ export function authProvider({ children }) {
   }
 
   return (
-    <authcontext.Provider value={{ user, setUser, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, setUser, loading, Login, logout }}>
       {children}
-    </authcontext.Provider>
+    </AuthContext.Provider>
   );
 }
 
 export function useauth() {
-  const context = useContext(authcontext);
+  const context = useContext(AuthContext);
   if (!context) {
     throw new Error("useauth must be used within authProvider");
   }

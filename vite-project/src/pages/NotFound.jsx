@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export default function notfound() {
+export default function NotFound() {
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
@@ -18,7 +18,7 @@ export default function notfound() {
         className="mt-6 px-5 py-2.5 rounded-md font-medium"
         style={{ backgroundColor: "var(--ms-ink)", color: "#fff" }}
       >
-        Back to home
+        Back to Home
       </Link>
     </div>
   );

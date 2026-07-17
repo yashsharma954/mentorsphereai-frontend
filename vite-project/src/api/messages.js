@@ -1,10 +1,10 @@
 import api from "./axios";
 
-export const sendMessage = (data) => api.post("/messages/send", data);
+export const sendMessage = (data) => api.post("/Messages/send", data);
 
 export const getConversation = (userId, params = {}) =>
-  api.get(`/messages/${userId}`, { params });
+  api.get(`/Messages/${userId}`, { params });
 
-export const getAllConversations = () => api.get("/messages/conversations");
+export const getAllConversations = () => api.get("/Messages/conversations");
 
-export const markmessagesAsRead = (userId) => api.patch(`/messages/${userId}/read`);
+export const markMessagesAsRead = (userId) => api.patch(`/Messages/${userId}/read`);

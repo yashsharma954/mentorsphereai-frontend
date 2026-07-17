@@ -1,14 +1,14 @@
 import api from "./axios";
 
-export const registerUser = (data) => api.post("/user/registeruser", data);
+export const RegisterUser = (data) => api.post("/user/Registeruser", data);
 
-export const loginUser = (data) => api.post("/user/login", data);
+export const LoginUser = (data) => api.post("/user/Login", data);
 
 export const logoutUser = () => api.post("/user/logout");
 
 export const getCurrentUser = () => api.get("/user/me");
 
-export const updateprofile = (data) => api.patch("/user/update-profile", data);
+export const updateProfile = (data) => api.patch("/user/update-Profile", data);
 
 export const updateAvatar = (formData) =>
   api.patch("/user/update-avatar", formData, {

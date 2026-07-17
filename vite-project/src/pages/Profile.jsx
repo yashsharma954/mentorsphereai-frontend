@@ -1,8 +1,8 @@
 // import { useState } from "react";
 // import { Upload, X, GraduationCap } from "lucide-react";
-// import dashboardlayout from "../components/dashboardlayout";
+// import DashboardLayout from "../components/DashboardLayout";
 
-// export default function profile() {
+// export default function Profile() {
 //   const [skills, setSkills] = useState(["React", "Node.js", "MongoDB"]);
 //   const [skillInput, setSkillInput] = useState("");
 
@@ -19,12 +19,12 @@
 //   }
 
 //   return (
-//     <dashboardlayout searchPlaceholder="Search…">
+//     <DashboardLayout searchPlaceholder="Search…">
 //       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-//         profile
+//         Profile
 //       </h1>
 //       <p className="text-sm mt-1 mb-8" style={{ color: "var(--ms-ink-soft)" }}>
-//         Keep your profile updated so mentors and students can find you.
+//         Keep your Profile updated so mentors and students can find you.
 //       </p>
 
 //       <div className="grid md:grid-cols-3 gap-6">
@@ -165,18 +165,18 @@
 //           </button>
 //         </div>
 //       </div>
-//     </dashboardlayout>
+//     </DashboardLayout>
 //   );
 // }
 
 
 import { useState, useRef } from "react";
 import { Upload, X, GraduationCap } from "lucide-react";
-import dashboardlayout from "../components/dashboardlayout";
-import { useauth } from "../context/authcontext";
-import { updateprofile, updateAvatar, updateResume } from "../api/auth";
+import DashboardLayout from "../components/DashboardLayout";
+import { useauth } from "../context/AuthContext";
+import { updateProfile, updateAvatar, updateResume } from "../api/auth";
 
-export default function profile() {
+export default function Profile() {
   const { user, setUser } = useauth();
 
   const [form, setForm] = useState({
@@ -223,11 +223,11 @@ export default function profile() {
     setError("");
     setMessage("");
     try {
-      const res = await updateprofile({ ...form, skills });
+      const res = await updateProfile({ ...form, skills });
       setUser(res.data.data);
-      setMessage("profile updated successfully");
+      setMessage("Profile updated successfully");
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to update profile");
+      setError(err.response?.data?.message || "Failed to update Profile");
     } finally {
       setSaving(false);
     }
@@ -268,12 +268,12 @@ export default function profile() {
   }
 
   return (
-    <dashboardlayout searchPlaceholder="Search…">
+    <DashboardLayout searchPlaceholder="Search…">
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        profile
+        Profile
       </h1>
       <p className="text-sm mt-1 mb-8" style={{ color: "var(--ms-ink-soft)" }}>
-        Keep your profile updated so mentors and students can find you.
+        Keep your Profile updated so mentors and students can find you.
       </p>
 
       {message && <p className="text-sm mb-4" style={{ color: "var(--ms-sage)" }}>{message}</p>}
@@ -509,6 +509,6 @@ export default function profile() {
           </button>
         </div>
       </div>
-    </dashboardlayout>
+    </DashboardLayout>
   );
 }

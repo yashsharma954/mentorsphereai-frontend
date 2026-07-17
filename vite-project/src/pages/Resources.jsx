@@ -1,15 +1,15 @@
 import { useState, useEffect, useCallback } from "react";
 import { FileText, Download, Upload, Lock, Share2 } from "lucide-react";
-import dashboardlayout from "../components/dashboardlayout";
-import { useauth } from "../context/authcontext";
+import DashboardLayout from "../components/DashboardLayout";
+import { useauth } from "../context/AuthContext";
 import {
   uploadResource,
-  getPublicresources,
+  getPublicResources,
   shareResourceWithUser,
-  getSharedresources,
+  getSharedResources,
   downloadResource,
 } from "../api/resources";
-import { getMyconnections } from "../api/connections";
+import { getMyConnections } from "../api/connections";
 
 const tabs = ["Public Library", "Shared with Me"];
 
@@ -17,10 +17,10 @@ function getOtherPerson(connection, myId) {
   return connection.requester?._id === myId ? connection.receiver : connection.requester;
 }
 
-export default function resources() {
+export default function Resources() {
   const { user } = useauth();
   const [activeTab, setActiveTab] = useState("Public Library");
-  const [resources, setresources] = useState([]);
+  const [Resources, setResources] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -36,32 +36,32 @@ export default function resources() {
   });
   const [uploading, setUploading] = useState(false);
 
-  const [connections, setconnections] = useState([]);
+  const [Connections, setConnections] = useState([]);
   const [sharingResourceId, setSharingResourceId] = useState(null);
 
-  const fetchresources = useCallback(async () => {
+  const fetchResources = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
       const res = activeTab === "Public Library"
-        ? await getPublicresources()
-        : await getSharedresources();
-      setresources(res.data.data);
+        ? await getPublicResources()
+        : await getSharedResources();
+      setResources(res.data.data);
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to load resources");
+      setError(err.response?.data?.message || "Failed to load Resources");
     } finally {
       setLoading(false);
     }
   }, [activeTab]);
 
   useEffect(() => {
-    fetchresources();
-  }, [fetchresources]);
+    fetchResources();
+  }, [fetchResources]);
 
-  // Share dropdown ke liye connections list chahiye — sirf ek baar fetch karo
+  // Share dropdown ke liye Connections list chahiye — sirf ek baar fetch karo
   useEffect(() => {
-    getMyconnections()
-      .then((res) => setconnections(res.data.data))
+    getMyConnections()
+      .then((res) => setConnections(res.data.data))
       .catch(() => {});
   }, []);
 
@@ -97,7 +97,7 @@ export default function resources() {
 
       setUploadForm({ title: "", description: "", subject: "", branch: "", visibility: "public", file: null, targetUserId: "" });
       setShowUploadForm(false);
-      fetchresources();
+      fetchResources();
     } catch (err) {
       setError(err.response?.data?.message || "Upload failed");
     } finally {
@@ -118,18 +118,18 @@ export default function resources() {
     try {
       await shareResourceWithUser(resourceId, targetUserId);
       setSharingResourceId(null);
-      fetchresources();
+      fetchResources();
     } catch (err) {
       setError(err.response?.data?.message || "Share failed");
     }
   }
 
   return (
-    <dashboardlayout searchPlaceholder="Search notes, subjects, tags…">
+    <DashboardLayout searchPlaceholder="Search notes, subjects, tags…">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-            resources
+            Resources
           </h1>
           <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
             Notes and study material shared by mentors and peers.
@@ -206,7 +206,7 @@ export default function resources() {
               style={{ borderColor: "var(--ms-border)" }}
             >
               <option value="">Select a connection…</option>
-              {connections.map((c) => {
+              {Connections.map((c) => {
                 const person = getOtherPerson(c, user?._id);
                 return (
                   <option key={c._id} value={person._id}>
@@ -259,11 +259,11 @@ export default function resources() {
 
       {loading ? (
         <p className="text-sm mt-6" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
-      ) : resources.length === 0 ? (
-        <p className="text-sm mt-6" style={{ color: "var(--ms-ink-soft)" }}>No resources here yet.</p>
+      ) : Resources.length === 0 ? (
+        <p className="text-sm mt-6" style={{ color: "var(--ms-ink-soft)" }}>No Resources here yet.</p>
       ) : (
         <div className="grid md:grid-cols-3 gap-4 mt-6">
-          {resources.map((r) => {
+          {Resources.map((r) => {
             const isOwner = r.uploadedBy?._id === user?._id;
             return (
               <div
@@ -288,7 +288,7 @@ export default function resources() {
                 <div className="flex items-center justify-between mt-4">
                   {r.visibility === "connection-only" ? (
                     <span className="text-xs flex items-center gap-1" style={{ color: "var(--ms-ink-soft)" }}>
-                      <Lock size={12} /> connections only
+                      <Lock size={12} /> Connections only
                     </span>
                   ) : (
                     <span className="text-xs" style={{ color: "var(--ms-sage)" }}>Public</span>
@@ -313,10 +313,10 @@ export default function resources() {
                   <div className="mt-3 pt-3 border-t" style={{ borderColor: "var(--ms-border)" }}>
                     <p className="text-xs mb-2" style={{ color: "var(--ms-ink-soft)" }}>Share with:</p>
                     <div className="flex flex-col gap-1 max-h-32 overflow-y-auto">
-                      {connections.length === 0 ? (
-                        <p className="text-xs" style={{ color: "var(--ms-ink-soft)" }}>No connections yet</p>
+                      {Connections.length === 0 ? (
+                        <p className="text-xs" style={{ color: "var(--ms-ink-soft)" }}>No Connections yet</p>
                       ) : (
-                        connections.map((c) => {
+                        Connections.map((c) => {
                           const person = getOtherPerson(c, user?._id);
                           return (
                             <button
@@ -338,6 +338,6 @@ export default function resources() {
           })}
         </div>
       )}
-    </dashboardlayout>
+    </DashboardLayout>
   );
 }

@@ -1,63 +1,63 @@
 import { useState, useEffect, useCallback } from "react";
 import { CalendarCheck, Clock, Video, Plus, X } from "lucide-react";
-import dashboardlayout from "../components/dashboardlayout";
-import { useauth } from "../context/authcontext";
+import DashboardLayout from "../components/DashboardLayout";
+import { useauth } from "../context/AuthContext";
 import {
   addAvailableSlot,
   removeAvailableSlot,
   getMentorSlots,
   bookSlot,
   cancelBooking,
-  getMybookings,
+  getMyBookings,
 } from "../api/bookings";
-import { getMyconnections } from "../api/connections";
+import { getMyConnections } from "../api/connections";
 
 function getOtherPerson(connection, myId) {
   return connection.requester?._id === myId ? connection.receiver : connection.requester;
 }
 
-export default function bookings() {
+export default function Bookings() {
   const { user, setUser } = useauth();
   const isMentor = user?.Role === "mentor";
 
-  const [mybookings, setMybookings] = useState([]);
-  const [loadingbookings, setLoadingbookings] = useState(true);
+  const [myBookings, setMyBookings] = useState([]);
+  const [loadingBookings, setLoadingBookings] = useState(true);
   const [error, setError] = useState("");
 
   // Mentor-only: apne slots add/remove karna
   const [newSlot, setNewSlot] = useState({ day: "Monday", time: "" });
 
-  // Student-only: apne mentor-connections ke slots dekhna aur book karna
-  const [mentorconnections, setMentorconnections] = useState([]);
+  // Student-only: apne mentor-Connections ke slots dekhna aur book karna
+  const [mentorConnections, setMentorConnections] = useState([]);
   const [expandedMentorId, setExpandedMentorId] = useState(null);
   const [mentorSlots, setMentorSlots] = useState([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
-  const fetchMybookings = useCallback(async () => {
-    setLoadingbookings(true);
+  const fetchMyBookings = useCallback(async () => {
+    setLoadingBookings(true);
     try {
-      const res = await getMybookings();
-      setMybookings(res.data.data);
+      const res = await getMyBookings();
+      setMyBookings(res.data.data);
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to load bookings");
+      setError(err.response?.data?.message || "Failed to load Bookings");
     } finally {
-      setLoadingbookings(false);
+      setLoadingBookings(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchMybookings();
-  }, [fetchMybookings]);
+    fetchMyBookings();
+  }, [fetchMyBookings]);
 
-  // Student ke liye: connections mein se sirf mentors nikalo
+  // Student ke liye: Connections mein se sirf mentors nikalo
   useEffect(() => {
     if (isMentor) return;
-    getMyconnections()
+    getMyConnections()
       .then((res) => {
         const mentors = res.data.data
           .map((c) => getOtherPerson(c, user?._id))
           .filter((p) => p?.Role === "mentor");
-        setMentorconnections(mentors);
+        setMentorConnections(mentors);
       })
       .catch(() => {});
   }, [isMentor, user?._id]);
@@ -104,7 +104,7 @@ export default function bookings() {
     try {
       await bookSlot({ mentorId, day, time });
       setMentorSlots((prev) => prev.filter((s) => !(s.day === day && s.time === time)));
-      fetchMybookings();
+      fetchMyBookings();
     } catch (err) {
       setError(err.response?.data?.message || "Failed to book slot");
     }
@@ -113,16 +113,16 @@ export default function bookings() {
   async function handleCancelBooking(bookingId) {
     try {
       await cancelBooking(bookingId);
-      setMybookings((prev) => prev.filter((b) => b._id !== bookingId));
+      setMyBookings((prev) => prev.filter((b) => b._id !== bookingId));
     } catch (err) {
       setError(err.response?.data?.message || "Failed to cancel booking");
     }
   }
 
   return (
-    <dashboardlayout searchPlaceholder="Search mentors to book a session…">
+    <DashboardLayout searchPlaceholder="Search mentors to book a session…">
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        bookings
+        Bookings
       </h1>
       <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
         {isMentor ? "Manage your available slots and upcoming sessions." : "Your upcoming sessions and available mentor slots."}
@@ -194,9 +194,9 @@ export default function bookings() {
       <h2 className="font-display text-lg font-medium mt-4 mb-3" style={{ color: "var(--ms-ink)" }}>
         Upcoming sessions
       </h2>
-      {loadingbookings ? (
+      {loadingBookings ? (
         <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
-      ) : mybookings.filter((b) => b.status === "confirmed").length === 0 ? (
+      ) : myBookings.filter((b) => b.status === "confirmed").length === 0 ? (
         <div
           className="p-8 rounded-lg border text-center"
           style={{ backgroundColor: "var(--ms-surface)", borderColor: "var(--ms-border)" }}
@@ -206,7 +206,7 @@ export default function bookings() {
         </div>
       ) : (
         <div className="space-y-3">
-          {mybookings.filter((b) => b.status === "confirmed").map((b) => {
+          {myBookings.filter((b) => b.status === "confirmed").map((b) => {
             const otherPerson = isMentor ? b.student : b.mentor;
             return (
               <div
@@ -238,19 +238,19 @@ export default function bookings() {
         </div>
       )}
 
-      {/* Student: mentor connections ke slots dekh ke book karna */}
+      {/* Student: mentor Connections ke slots dekh ke book karna */}
       {!isMentor && (
         <>
           <h2 className="font-display text-lg font-medium mt-10 mb-3" style={{ color: "var(--ms-ink)" }}>
             Book a mentor
           </h2>
-          {mentorconnections.length === 0 ? (
+          {mentorConnections.length === 0 ? (
             <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>
               Connect with a mentor first to see their available slots.
             </p>
           ) : (
             <div className="grid md:grid-cols-2 gap-4">
-              {mentorconnections.map((m) => (
+              {mentorConnections.map((m) => (
                 <div
                   key={m._id}
                   className="p-5 rounded-lg border"
@@ -296,6 +296,6 @@ export default function bookings() {
           )}
         </>
       )}
-    </dashboardlayout>
+    </DashboardLayout>
   );
 }

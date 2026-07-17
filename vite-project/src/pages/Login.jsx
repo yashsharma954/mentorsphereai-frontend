@@ -1,9 +1,9 @@
 // import { useState } from "react";
 // import { Link, useNavigate } from "react-router-dom";
 // import { GraduationCap, Mail, Lock } from "lucide-react";
-// import dotgrid from "../components/dotgrid";
+// import Dotgrid from "../components/Dotgrid";
 
-// export default function login() {
+// export default function Login() {
 //   const navigate = useNavigate();
 //   const [form, setForm] = useState({ email: "", password: "" });
 //   const [error, setError] = useState("");
@@ -19,10 +19,10 @@
 //     setLoading(true);
 //     try {
 //       // TODO: replace with real API call once backend auth route is ready
-//       // const res = await axios.post("/api/auth/login", form);
+//       // const res = await axios.post("/api/auth/Login", form);
 //       // localStorage.setItem("token", res.data.token);
 //       await new Promise((r) => setTimeout(r, 500)); // placeholder
-//       navigate("/dashboard");
+//       navigate("/Dashboard");
 //     } catch (err) {
 //       setError("Invalid email or password. Try again.");
 //     } finally {
@@ -96,7 +96,7 @@
 
 //           <p className="text-sm mt-6 text-center" style={{ color: "var(--ms-ink-soft)" }}>
 //             New to MentorSphere?{" "}
-//             <Link to="/register" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
+//             <Link to="/Register" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
 //               Create an account
 //             </Link>
 //           </p>
@@ -105,7 +105,7 @@
 
 //       {/* Right — gradient panel, hidden on mobile */}
 //       <div className="hidden md:flex relative overflow-hidden items-center justify-center" style={{ background: "var(--ms-gradient)" }}>
-//         <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+//         <Dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
 //         <div className="relative max-w-sm px-10 text-center">
 //           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
 //           <h2 className="font-display text-2xl font-semibold text-white mt-6">
@@ -123,12 +123,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GraduationCap, Mail, Lock } from "lucide-react";
-import dotgrid from "../components/dotgrid";
-import { useauth } from "../context/authcontext";
+import Dotgrid from "../components/Dotgrid";
+import { useauth } from "../context/AuthContext";
 
-export default function login() {
+export default function Login() {
   const navigate = useNavigate();
-  const { login } = useauth();
+  const { Login } = useauth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -142,9 +142,9 @@ export default function login() {
     setError("");
     setLoading(true);
     try {
-      await login(form.email, form.password);
-      alert("login succesfully ");
-      navigate("/dashboard");
+      await Login(form.email, form.password);
+      alert("Login succesfully ");
+      navigate("/Dashboard");
     } catch (err) {
       setError(err.response?.data?.message || "Invalid email or password. Try again.");
     } finally {
@@ -218,7 +218,7 @@ export default function login() {
 
           <p className="text-sm mt-6 text-center" style={{ color: "var(--ms-ink-soft)" }}>
             New to MentorSphere?{" "}
-            <Link to="/register" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
+            <Link to="/Register" className="font-medium" style={{ color: "var(--ms-amber-dark)" }}>
               Create an account
             </Link>
           </p>
@@ -227,7 +227,7 @@ export default function login() {
 
       {/* Right — gradient panel, hidden on mobile */}
       <div className="hidden md:flex relative overflow-hidden items-center justify-center" style={{ background: "var(--ms-gradient)" }}>
-        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+        <Dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
         <div className="relative max-w-sm px-10 text-center">
           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
           <h2 className="font-display text-2xl font-semibold text-white mt-6">

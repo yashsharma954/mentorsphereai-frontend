@@ -1,12 +1,12 @@
 import api from "./axios";
 
-export const sendConnectionRequest = (data) => api.post("/connections/send", data);
+export const sendConnectionRequest = (data) => api.post("/Connections/send", data);
 
 export const respondToConnectionRequest = (connectionId, action) =>
-  api.patch(`/connections/${connectionId}/respond`, { action });
+  api.patch(`/Connections/${connectionId}/respond`, { action });
 
-export const getMyconnections = () => api.get("/connections/my-connections");
+export const getMyConnections = () => api.get("/Connections/my-Connections");
 
-export const getPendingRequests = () => api.get("/connections/pending");
+export const getPendingRequests = () => api.get("/Connections/pending");
 
-export const getSentRequests = () => api.get("/connections/sent");
+export const getSentRequests = () => api.get("/Connections/sent");

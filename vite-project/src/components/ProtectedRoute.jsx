@@ -1,11 +1,11 @@
 import { Navigate } from "react-router-dom";
-import { useauth } from "../context/authcontext";
+import { useauth } from "../context/AuthContext";
 
-export default function protectedroute({ children }) {
+export default function ProtectedRoute({ children }) {
   const { user, loading } = useauth();
 
   if (loading) {
-    // auth check chal raha hai — flash of login page rokne ke liye simple loading state
+    // auth check chal raha hai — flash of Login page rokne ke liye simple loading state
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "var(--ms-bg)" }}>
         <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
@@ -14,7 +14,7 @@ export default function protectedroute({ children }) {
   }
 
   if (!user) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/Login" replace />;
   }
 
   return children;
