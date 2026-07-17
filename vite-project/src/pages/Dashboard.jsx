@@ -1,37 +1,37 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Users, MessageCircle, CalendarCheck, FileText, GraduationCap } from "lucide-react";
-import DashboardLayout from "../components/DashboardLayout";
-import { useAuth } from "../context/AuthContext";
-import { getMyConnections, getPendingRequests } from "../api/connections";
-import { getMyBookings } from "../api/bookings";
-import { getPublicResources, getSharedResources } from "../api/resources";
+import dashboardlayout from "../components/dashboardlayout";
+import { useauth } from "../context/authcontext";
+import { getMyconnections, getPendingRequests } from "../api/connections";
+import { getMybookings } from "../api/bookings";
+import { getPublicresources, getSharedresources } from "../api/resources";
 
-export default function Dashboard() {
-  const { user } = useAuth();
+export default function dashboard() {
+  const { user } = useauth();
   const navigate = useNavigate();
   const firstName = user?.fullName?.split(" ")[0];
 
-  const [connections, setConnections] = useState([]);
+  const [connections, setconnections] = useState([]);
   const [pendingCount, setPendingCount] = useState(0);
   const [upcomingCount, setUpcomingCount] = useState(0);
-  const [resourcesCount, setResourcesCount] = useState(0);
+  const [resourcesCount, setresourcesCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchStats() {
       try {
         const [connRes, pendingRes, bookingsRes, publicRes, sharedRes] = await Promise.all([
-          getMyConnections(),
+          getMyconnections(),
           getPendingRequests(),
-          getMyBookings(),
-          getPublicResources(),
-          getSharedResources(),
+          getMybookings(),
+          getPublicresources(),
+          getSharedresources(),
         ]);
-        setConnections(connRes.data.data);
+        setconnections(connRes.data.data);
         setPendingCount(pendingRes.data.data.length);
         setUpcomingCount(bookingsRes.data.data.filter((b) => b.status === "confirmed").length);
-        setResourcesCount(publicRes.data.data.length + sharedRes.data.data.length);
+        setresourcesCount(publicRes.data.data.length + sharedRes.data.data.length);
       } catch (err) {
         console.error("Failed to load dashboard stats:", err.response?.data || err.message);
       } finally {
@@ -45,7 +45,7 @@ export default function Dashboard() {
     { icon: Users, color: "var(--ms-amber)", label: "Active connections", value: loading ? "…" : connections.length },
     { icon: MessageCircle, color: "var(--ms-sage)", label: "Pending requests", value: loading ? "…" : pendingCount },
     { icon: CalendarCheck, color: "var(--ms-amber)", label: "Upcoming sessions", value: loading ? "…" : upcomingCount },
-    { icon: FileText, color: "var(--ms-sage)", label: "Resources", value: loading ? "…" : resourcesCount },
+    { icon: FileText, color: "var(--ms-sage)", label: "resources", value: loading ? "…" : resourcesCount },
   ];
 
   function getOtherPerson(connection) {
@@ -53,7 +53,7 @@ export default function Dashboard() {
   }
 
   return (
-    <DashboardLayout>
+    <dashboardlayout>
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
         Welcome back{firstName ? `, ${firstName}` : ""}
       </h1>
@@ -132,6 +132,6 @@ export default function Dashboard() {
           </Link>
         </div>
       )}
-    </DashboardLayout>
+    </dashboardlayout>
   );
 }

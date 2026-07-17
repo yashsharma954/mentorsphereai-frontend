@@ -8,7 +8,7 @@ export const logoutUser = () => api.post("/user/logout");
 
 export const getCurrentUser = () => api.get("/user/me");
 
-export const updateProfile = (data) => api.patch("/user/update-profile", data);
+export const updateprofile = (data) => api.patch("/user/update-profile", data);
 
 export const updateAvatar = (formData) =>
   api.patch("/user/update-avatar", formData, {

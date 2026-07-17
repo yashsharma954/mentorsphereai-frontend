@@ -3,17 +3,17 @@ import {
   loginUser as loginApi,
   logoutUser as logoutApi,
   getCurrentUser,
-} from "../api/Auth";
+} from "../api/auth";
 
-const AuthContext = createContext(null);
+const authcontext = createContext(null);
 
-export function AuthProvider({ children }) {
+export function authProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true); // true jab tak hum "am I logged in?" check kar rahe hain
 
   // App load hote hi check karo ki cookie se already koi session valid hai ya nahi
   useEffect(() => {
-    async function checkAuth() {
+    async function checkauth() {
       try {
         const res = await getCurrentUser();
         setUser(res.data.data);
@@ -23,7 +23,7 @@ export function AuthProvider({ children }) {
         setLoading(false);
       }
     }
-    checkAuth();
+    checkauth();
   }, []);
 
   async function login(email, password) {
@@ -41,16 +41,16 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, logout }}>
+    <authcontext.Provider value={{ user, setUser, loading, login, logout }}>
       {children}
-    </AuthContext.Provider>
+    </authcontext.Provider>
   );
 }
 
-export function useAuth() {
-  const context = useContext(AuthContext);
+export function useauth() {
+  const context = useContext(authcontext);
   if (!context) {
-    throw new Error("useAuth must be used within AuthProvider");
+    throw new Error("useauth must be used within authProvider");
   }
   return context;
 }

@@ -1,9 +1,9 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { GraduationCap, Search as SearchIcon } from "lucide-react";
-import DashboardLayout from "../components/DashboardLayout";
-import { useAuth } from "../context/AuthContext";
-import { searchUsers } from "../api/Auth";
+import dashboardlayout from "../components/dashboardlayout";
+import { useauth } from "../context/authcontext";
+import { searchUsers } from "../api/auth";
 import { sendConnectionRequest } from "../api/connections";
 
 const RoleOptions = [
@@ -13,8 +13,8 @@ const RoleOptions = [
   { value: "recruiter", label: "Recruiters" },
 ];
 
-export default function Discover() {
-  const { user } = useAuth();
+export default function discover() {
+  const { user } = useauth();
   const navigate = useNavigate();
 
   const [filters, setFilters] = useState({ Role: "", branch: "", skills: "", name: "" });
@@ -57,9 +57,9 @@ export default function Discover() {
   }
 
   return (
-    <DashboardLayout searchPlaceholder="Search mentors by branch or skill…">
+    <dashboardlayout searchPlaceholder="Search mentors by branch or skill…">
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        Discover
+        discover
       </h1>
       <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
         Browse students, mentors, and recruiters on the platform.
@@ -148,6 +148,6 @@ export default function Discover() {
           ))}
         </div>
       )}
-    </DashboardLayout>
+    </dashboardlayout>
   );
 }

@@ -1,7 +1,7 @@
 // import { useState } from "react";
 // import { Link, useNavigate } from "react-router-dom";
 // import { GraduationCap, User, Briefcase, Award, Mail, Lock } from "lucide-react";
-// import DotGrid from "../components/DotGrid";
+// import dotgrid from "../components/dotgrid";
 
 // const Roles = [
 //   { value: "student", label: "Student", icon: User },
@@ -9,7 +9,7 @@
 //   { value: "recruiter", label: "Recruiter", icon: Briefcase },
 // ];
 
-// export default function Register() {
+// export default function register() {
 //   const navigate = useNavigate();
 //   const [form, setForm] = useState({ name: "", email: "", password: "", Role: "student" });
 //   const [error, setError] = useState("");
@@ -24,8 +24,8 @@
 //     setError("");
 //     setLoading(true);
 //     try {
-//       // TODO: replace with real API call once backend Auth route is ready
-//       // await axios.post("/api/Auth/register", form);
+//       // TODO: replace with real API call once backend auth route is ready
+//       // await axios.post("/api/auth/register", form);
 //       await new Promise((r) => setTimeout(r, 500)); // placeholder
 //       navigate("/login");
 //     } catch (err) {
@@ -39,7 +39,7 @@
 //     <div className="min-h-screen grid md:grid-cols-2">
 //       {/* Left — gradient panel, hidden on mobile */}
 //       <div className="hidden md:flex relative overflow-hidden items-center justify-center order-2 md:order-1" style={{ background: "var(--ms-gradient)" }}>
-//         <DotGrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+//         <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
 //         <div className="relative max-w-sm px-10 text-center">
 //           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
 //           <h2 className="font-display text-2xl font-semibold text-white mt-6">
@@ -170,8 +170,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GraduationCap, User, Briefcase, Award, Mail, Lock } from "lucide-react";
-import DotGrid from "../components/DotGrid";
-import { registerUser } from "../api/Auth";
+import dotgrid from "../components/dotgrid";
+import { registerUser } from "../api/auth";
 
 const Roles = [
   { value: "student", label: "Student", icon: User },
@@ -179,7 +179,7 @@ const Roles = [
   { value: "recruiter", label: "Recruiter", icon: Briefcase },
 ];
 
-export default function Register() {
+export default function register() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", password: "", Role: "student" });
   const [error, setError] = useState("");
@@ -214,7 +214,7 @@ export default function Register() {
     <div className="min-h-screen grid md:grid-cols-2">
       {/* Left — gradient panel, hidden on mobile */}
       <div className="hidden md:flex relative overflow-hidden items-center justify-center order-2 md:order-1" style={{ background: "var(--ms-gradient)" }}>
-        <DotGrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
         <div className="relative max-w-sm px-10 text-center">
           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
           <h2 className="font-display text-2xl font-semibold text-white mt-6">

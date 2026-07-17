@@ -1,9 +1,9 @@
 // import { useState } from "react";
 // import { Link, useNavigate } from "react-router-dom";
 // import { GraduationCap, Mail, Lock } from "lucide-react";
-// import DotGrid from "../components/DotGrid";
+// import dotgrid from "../components/dotgrid";
 
-// export default function Login() {
+// export default function login() {
 //   const navigate = useNavigate();
 //   const [form, setForm] = useState({ email: "", password: "" });
 //   const [error, setError] = useState("");
@@ -18,8 +18,8 @@
 //     setError("");
 //     setLoading(true);
 //     try {
-//       // TODO: replace with real API call once backend Auth route is ready
-//       // const res = await axios.post("/api/Auth/login", form);
+//       // TODO: replace with real API call once backend auth route is ready
+//       // const res = await axios.post("/api/auth/login", form);
 //       // localStorage.setItem("token", res.data.token);
 //       await new Promise((r) => setTimeout(r, 500)); // placeholder
 //       navigate("/dashboard");
@@ -105,7 +105,7 @@
 
 //       {/* Right — gradient panel, hidden on mobile */}
 //       <div className="hidden md:flex relative overflow-hidden items-center justify-center" style={{ background: "var(--ms-gradient)" }}>
-//         <DotGrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+//         <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
 //         <div className="relative max-w-sm px-10 text-center">
 //           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
 //           <h2 className="font-display text-2xl font-semibold text-white mt-6">
@@ -123,12 +123,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { GraduationCap, Mail, Lock } from "lucide-react";
-import DotGrid from "../components/DotGrid";
-import { useAuth } from "../context/AuthContext";
+import dotgrid from "../components/dotgrid";
+import { useauth } from "../context/authcontext";
 
-export default function Login() {
+export default function login() {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login } = useauth();
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -227,7 +227,7 @@ export default function Login() {
 
       {/* Right — gradient panel, hidden on mobile */}
       <div className="hidden md:flex relative overflow-hidden items-center justify-center" style={{ background: "var(--ms-gradient)" }}>
-        <DotGrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
         <div className="relative max-w-sm px-10 text-center">
           <GraduationCap size={40} style={{ color: "var(--ms-amber)" }} className="mx-auto" />
           <h2 className="font-display text-2xl font-semibold text-white mt-6">

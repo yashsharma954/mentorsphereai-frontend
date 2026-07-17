@@ -7,4 +7,4 @@ export const getConversation = (userId, params = {}) =>
 
 export const getAllConversations = () => api.get("/messages/conversations");
 
-export const markMessagesAsRead = (userId) => api.patch(`/messages/${userId}/read`);
+export const markmessagesAsRead = (userId) => api.patch(`/messages/${userId}/read`);

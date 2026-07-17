@@ -1,35 +1,35 @@
 import { useState, useEffect, useCallback } from "react";
 import { Send, MessageCircle } from "lucide-react";
-import DashboardLayout from "../components/DashboardLayout";
-import { useAuth } from "../context/AuthContext";
+import dashboardlayout from "../components/dashboardlayout";
+import { useauth } from "../context/authcontext";
 import {
   sendMessage as sendMessageApi,
   getConversation,
   getAllConversations,
-  markMessagesAsRead,
+  markmessagesAsRead,
 } from "../api/messages";
-import { getMyConnections } from "../api/connections";
+import { getMyconnections } from "../api/connections";
 
 function getOtherPerson(connection, myId) {
   return connection.requester?._id === myId ? connection.receiver : connection.requester;
 }
 
-export default function Messages() {
-  const { user } = useAuth();
+export default function messages() {
+  const { user } = useauth();
   const [contacts, setContacts] = useState([]); // connections + conversations merged
   const [activeId, setActiveId] = useState(null);
-  const [messages, setMessages] = useState([]);
+  const [messages, setmessages] = useState([]);
   const [draft, setDraft] = useState("");
   const [loadingContacts, setLoadingContacts] = useState(true);
-  const [loadingMessages, setLoadingMessages] = useState(false);
+  const [loadingmessages, setLoadingmessages] = useState(false);
   const [error, setError] = useState("");
 
-  // Connections (jinse baat kar sakte ho) + Conversations (jinse baat ho chuki hai) ko merge karo
+  // connections (jinse baat kar sakte ho) + Conversations (jinse baat ho chuki hai) ko merge karo
   const loadContacts = useCallback(async () => {
     setLoadingContacts(true);
     try {
       const [connRes, convoRes] = await Promise.all([
-        getMyConnections(),
+        getMyconnections(),
         getAllConversations(),
       ]);
 
@@ -71,22 +71,22 @@ export default function Messages() {
   useEffect(() => {
     if (!activeId) return;
 
-    async function loadMessages() {
-      setLoadingMessages(true);
+    async function loadmessages() {
+      setLoadingmessages(true);
       try {
         const res = await getConversation(activeId);
-        setMessages(res.data.data);
-        await markMessagesAsRead(activeId);
+        setmessages(res.data.data);
+        await markmessagesAsRead(activeId);
         setContacts((prev) =>
           prev.map((c) => (c.id === activeId ? { ...c, unreadCount: 0 } : c))
         );
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load messages");
       } finally {
-        setLoadingMessages(false);
+        setLoadingmessages(false);
       }
     }
-    loadMessages();
+    loadmessages();
   }, [activeId]);
 
   async function handleSend(e) {
@@ -97,7 +97,7 @@ export default function Messages() {
     setDraft("");
     try {
       const res = await sendMessageApi({ receiverId: activeId, content });
-      setMessages((prev) => [...prev, res.data.data]);
+      setmessages((prev) => [...prev, res.data.data]);
       // Contact list ka "last message" bhi turant update kar do
       setContacts((prev) =>
         prev.map((c) =>
@@ -113,9 +113,9 @@ export default function Messages() {
   const activeContact = contacts.find((c) => c.id === activeId);
 
   return (
-    <DashboardLayout searchPlaceholder="Search conversations…">
+    <dashboardlayout searchPlaceholder="Search conversations…">
       <h1 className="font-display text-3xl font-semibold mb-6" style={{ color: "var(--ms-ink)" }}>
-        Messages
+        messages
       </h1>
 
       {error && (
@@ -177,7 +177,7 @@ export default function Messages() {
               </div>
 
               <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-                {loadingMessages ? (
+                {loadingmessages ? (
                   <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
                 ) : messages.length === 0 ? (
                   <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>
@@ -226,8 +226,8 @@ export default function Messages() {
 
       <p className="text-xs mt-3 flex items-center gap-1.5" style={{ color: "var(--ms-ink-soft)" }}>
         <MessageCircle size={12} />
-        Messages refresh on send/select — connect Socket.IO next for live real-time updates.
+        messages refresh on send/select — connect Socket.IO next for live real-time updates.
       </p>
-    </DashboardLayout>
+    </dashboardlayout>
   );
 }

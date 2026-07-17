@@ -1,40 +1,40 @@
 import { Routes, Route } from "react-router-dom";
-import { AuthProvider } from "./context/AuthContext";
-import ProtectedRoute from "./components/ProtectedRoute";
-import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import Discover from "./pages/Discover";
-import Connections from "./pages/Connections";
-import Messages from "./pages/Messages";
-import Resources from "./pages/Resources";
-import Bookings from "./pages/Bookings";
-import Profile from "./pages/Profile";
-import UserProfile from "./pages/UserProfile";
-import NotFound from "./pages/NotFound";
+import { authProvider } from "./context/authcontext";
+import protectedroute from "./components/protectedroute";
+import home from "./pages/home";
+import login from "./pages/login";
+import register from "./pages/register";
+import dashboard from "./pages/dashboard";
+import discover from "./pages/discover";
+import connections from "./pages/connections";
+import messages from "./pages/messages";
+import resources from "./pages/resources";
+import bookings from "./pages/bookings";
+import profile from "./pages/profile";
+import userprofile from "./pages/userprofile";
+import notfound from "./pages/notfound";
 
 function App() {
   return (
-    <AuthProvider>
+    <authProvider>
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
+        <Route path="/" element={<home />} />
+        <Route path="/login" element={<login />} />
+        <Route path="/register" element={<register />} />
 
         {/* Yeh sab routes login ke bina accessible nahi honge */}
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/discover" element={<ProtectedRoute><Discover /></ProtectedRoute>} />
-        <Route path="/connections" element={<ProtectedRoute><Connections /></ProtectedRoute>} />
-        <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
-        <Route path="/resources" element={<ProtectedRoute><Resources /></ProtectedRoute>} />
-        <Route path="/bookings" element={<ProtectedRoute><Bookings /></ProtectedRoute>} />
-        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/users/:userId" element={<ProtectedRoute><UserProfile /></ProtectedRoute>} />
+        <Route path="/dashboard" element={<protectedroute><dashboard /></protectedroute>} />
+        <Route path="/discover" element={<protectedroute><discover /></protectedroute>} />
+        <Route path="/connections" element={<protectedroute><connections /></protectedroute>} />
+        <Route path="/messages" element={<protectedroute><messages /></protectedroute>} />
+        <Route path="/resources" element={<protectedroute><resources /></protectedroute>} />
+        <Route path="/bookings" element={<protectedroute><bookings /></protectedroute>} />
+        <Route path="/profile" element={<protectedroute><profile /></protectedroute>} />
+        <Route path="/users/:userId" element={<protectedroute><userprofile /></protectedroute>} />
 
-        <Route path="*" element={<NotFound />} />
+        <Route path="*" element={<notfound />} />
       </Routes>
-    </AuthProvider>
+    </authProvider>
   );
 }
 

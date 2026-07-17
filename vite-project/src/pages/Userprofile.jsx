@@ -1,22 +1,22 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { GraduationCap, FileText, UserPlus, MessageCircle } from "lucide-react";
-import DashboardLayout from "../components/DashboardLayout";
-import { useAuth } from "../context/AuthContext";
-import { getUserById } from "../api/Auth";
-import { getMyConnections, getSentRequests, sendConnectionRequest } from "../api/connections";
+import dashboardlayout from "../components/dashboardlayout";
+import { useauth } from "../context/authcontext";
+import { getUserById } from "../api/auth";
+import { getMyconnections, getSentRequests, sendConnectionRequest } from "../api/connections";
 
-export default function UserProfile() {
+export default function userprofile() {
   const { userId } = useParams();
   const navigate = useNavigate();
-  const { user: currentUser } = useAuth();
+  const { user: currentUser } = useauth();
 
-  const [profile, setProfile] = useState(null);
+  const [profile, setprofile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   // "accepted" | "pending" | "none"
-  const [connectionStatus, setConnectionStatus] = useState("none");
+  const [connectionstatus, setconnectionstatus] = useState("none");
   const [sending, setSending] = useState(false);
 
   useEffect(() => {
@@ -26,17 +26,17 @@ export default function UserProfile() {
       try {
         const [profileRes, connRes, sentRes] = await Promise.all([
           getUserById(userId),
-          getMyConnections(),
+          getMyconnections(),
           getSentRequests(),
         ]);
-        setProfile(profileRes.data.data);
+        setprofile(profileRes.data.data);
 
         const isAccepted = connRes.data.data.some(
           (c) => c.requester?._id === userId || c.receiver?._id === userId
         );
         const isPending = sentRes.data.data.some((c) => c.receiver?._id === userId);
 
-        setConnectionStatus(isAccepted ? "accepted" : isPending ? "pending" : "none");
+        setconnectionstatus(isAccepted ? "accepted" : isPending ? "pending" : "none");
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load profile");
       } finally {
@@ -50,9 +50,9 @@ export default function UserProfile() {
     setSending(true);
     try {
       await sendConnectionRequest({ receiverId: userId });
-      setConnectionStatus("pending");
+      setconnectionstatus("pending");
     } catch (err) {
-      if (err.response?.status === 409) setConnectionStatus("pending");
+      if (err.response?.status === 409) setconnectionstatus("pending");
       else setError(err.response?.data?.message || "Failed to send request");
     } finally {
       setSending(false);
@@ -61,24 +61,24 @@ export default function UserProfile() {
 
   if (loading) {
     return (
-      <DashboardLayout>
+      <dashboardlayout>
         <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
-      </DashboardLayout>
+      </dashboardlayout>
     );
   }
 
   if (error || !profile) {
     return (
-      <DashboardLayout>
+      <dashboardlayout>
         <p className="text-sm" style={{ color: "var(--ms-danger)" }}>{error || "User not found"}</p>
-      </DashboardLayout>
+      </dashboardlayout>
     );
   }
 
-  const isOwnProfile = currentUser?._id === userId;
+  const isOwnprofile = currentUser?._id === userId;
 
   return (
-    <DashboardLayout searchPlaceholder="Search…">
+    <dashboardlayout searchPlaceholder="Search…">
       <div className="grid md:grid-cols-3 gap-6">
         {/* Left — avatar + basic info + action button */}
         <div
@@ -101,9 +101,9 @@ export default function UserProfile() {
             {profile.branch ? ` · ${profile.branch}` : profile.company ? ` · ${profile.company}` : profile.companyName ? ` · ${profile.companyName}` : ""}
           </p>
 
-          {!isOwnProfile && (
+          {!isOwnprofile && (
             <>
-              {connectionStatus === "accepted" && (
+              {connectionstatus === "accepted" && (
                 <button
                   onClick={() => navigate("/messages")}
                   className="mt-4 w-full flex items-center justify-center gap-2 text-sm py-2 rounded-md font-medium"
@@ -112,7 +112,7 @@ export default function UserProfile() {
                   <MessageCircle size={16} /> Message
                 </button>
               )}
-              {connectionStatus === "pending" && (
+              {connectionstatus === "pending" && (
                 <button
                   disabled
                   className="mt-4 w-full text-sm py-2 rounded-md font-medium opacity-50"
@@ -121,7 +121,7 @@ export default function UserProfile() {
                   Request Sent
                 </button>
               )}
-              {connectionStatus === "none" && (
+              {connectionstatus === "none" && (
                 <button
                   onClick={handleConnect}
                   disabled={sending}
@@ -207,6 +207,6 @@ export default function UserProfile() {
           )}
         </div>
       </div>
-    </DashboardLayout>
+    </dashboardlayout>
   );
 }

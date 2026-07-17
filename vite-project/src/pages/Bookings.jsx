@@ -1,63 +1,63 @@
 import { useState, useEffect, useCallback } from "react";
 import { CalendarCheck, Clock, Video, Plus, X } from "lucide-react";
-import DashboardLayout from "../components/DashboardLayout";
-import { useAuth } from "../context/AuthContext";
+import dashboardlayout from "../components/dashboardlayout";
+import { useauth } from "../context/authcontext";
 import {
   addAvailableSlot,
   removeAvailableSlot,
   getMentorSlots,
   bookSlot,
   cancelBooking,
-  getMyBookings,
+  getMybookings,
 } from "../api/bookings";
-import { getMyConnections } from "../api/connections";
+import { getMyconnections } from "../api/connections";
 
 function getOtherPerson(connection, myId) {
   return connection.requester?._id === myId ? connection.receiver : connection.requester;
 }
 
-export default function Bookings() {
-  const { user, setUser } = useAuth();
+export default function bookings() {
+  const { user, setUser } = useauth();
   const isMentor = user?.Role === "mentor";
 
-  const [myBookings, setMyBookings] = useState([]);
-  const [loadingBookings, setLoadingBookings] = useState(true);
+  const [mybookings, setMybookings] = useState([]);
+  const [loadingbookings, setLoadingbookings] = useState(true);
   const [error, setError] = useState("");
 
   // Mentor-only: apne slots add/remove karna
   const [newSlot, setNewSlot] = useState({ day: "Monday", time: "" });
 
   // Student-only: apne mentor-connections ke slots dekhna aur book karna
-  const [mentorConnections, setMentorConnections] = useState([]);
+  const [mentorconnections, setMentorconnections] = useState([]);
   const [expandedMentorId, setExpandedMentorId] = useState(null);
   const [mentorSlots, setMentorSlots] = useState([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
 
-  const fetchMyBookings = useCallback(async () => {
-    setLoadingBookings(true);
+  const fetchMybookings = useCallback(async () => {
+    setLoadingbookings(true);
     try {
-      const res = await getMyBookings();
-      setMyBookings(res.data.data);
+      const res = await getMybookings();
+      setMybookings(res.data.data);
     } catch (err) {
       setError(err.response?.data?.message || "Failed to load bookings");
     } finally {
-      setLoadingBookings(false);
+      setLoadingbookings(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchMyBookings();
-  }, [fetchMyBookings]);
+    fetchMybookings();
+  }, [fetchMybookings]);
 
   // Student ke liye: connections mein se sirf mentors nikalo
   useEffect(() => {
     if (isMentor) return;
-    getMyConnections()
+    getMyconnections()
       .then((res) => {
         const mentors = res.data.data
           .map((c) => getOtherPerson(c, user?._id))
           .filter((p) => p?.Role === "mentor");
-        setMentorConnections(mentors);
+        setMentorconnections(mentors);
       })
       .catch(() => {});
   }, [isMentor, user?._id]);
@@ -104,7 +104,7 @@ export default function Bookings() {
     try {
       await bookSlot({ mentorId, day, time });
       setMentorSlots((prev) => prev.filter((s) => !(s.day === day && s.time === time)));
-      fetchMyBookings();
+      fetchMybookings();
     } catch (err) {
       setError(err.response?.data?.message || "Failed to book slot");
     }
@@ -113,16 +113,16 @@ export default function Bookings() {
   async function handleCancelBooking(bookingId) {
     try {
       await cancelBooking(bookingId);
-      setMyBookings((prev) => prev.filter((b) => b._id !== bookingId));
+      setMybookings((prev) => prev.filter((b) => b._id !== bookingId));
     } catch (err) {
       setError(err.response?.data?.message || "Failed to cancel booking");
     }
   }
 
   return (
-    <DashboardLayout searchPlaceholder="Search mentors to book a session…">
+    <dashboardlayout searchPlaceholder="Search mentors to book a session…">
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        Bookings
+        bookings
       </h1>
       <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
         {isMentor ? "Manage your available slots and upcoming sessions." : "Your upcoming sessions and available mentor slots."}
@@ -194,9 +194,9 @@ export default function Bookings() {
       <h2 className="font-display text-lg font-medium mt-4 mb-3" style={{ color: "var(--ms-ink)" }}>
         Upcoming sessions
       </h2>
-      {loadingBookings ? (
+      {loadingbookings ? (
         <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>Loading…</p>
-      ) : myBookings.filter((b) => b.status === "confirmed").length === 0 ? (
+      ) : mybookings.filter((b) => b.status === "confirmed").length === 0 ? (
         <div
           className="p-8 rounded-lg border text-center"
           style={{ backgroundColor: "var(--ms-surface)", borderColor: "var(--ms-border)" }}
@@ -206,7 +206,7 @@ export default function Bookings() {
         </div>
       ) : (
         <div className="space-y-3">
-          {myBookings.filter((b) => b.status === "confirmed").map((b) => {
+          {mybookings.filter((b) => b.status === "confirmed").map((b) => {
             const otherPerson = isMentor ? b.student : b.mentor;
             return (
               <div
@@ -244,13 +244,13 @@ export default function Bookings() {
           <h2 className="font-display text-lg font-medium mt-10 mb-3" style={{ color: "var(--ms-ink)" }}>
             Book a mentor
           </h2>
-          {mentorConnections.length === 0 ? (
+          {mentorconnections.length === 0 ? (
             <p className="text-sm" style={{ color: "var(--ms-ink-soft)" }}>
               Connect with a mentor first to see their available slots.
             </p>
           ) : (
             <div className="grid md:grid-cols-2 gap-4">
-              {mentorConnections.map((m) => (
+              {mentorconnections.map((m) => (
                 <div
                   key={m._id}
                   className="p-5 rounded-lg border"
@@ -296,6 +296,6 @@ export default function Bookings() {
           )}
         </>
       )}
-    </DashboardLayout>
+    </dashboardlayout>
   );
 }

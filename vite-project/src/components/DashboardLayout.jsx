@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   GraduationCap,
-  LayoutDashboard,
+  Layoutdashboard,
   Compass,
   Users,
   MessageCircle,
@@ -14,8 +14,8 @@ import {
   UserPlus,
   Bell,
 } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
-import { searchUsers } from "../api/Auth";
+import { useauth } from "../context/authcontext";
+import { searchUsers } from "../api/auth";
 import { sendConnectionRequest } from "../api/connections";
 import { getNotifications, markAsRead, markAllAsRead } from "../api/notifications";
 
@@ -30,19 +30,19 @@ const notificationRoutes = {
 };
 
 const navItems = [
-  { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-  { label: "Discover", icon: Compass, path: "/discover" },
-  { label: "Connections", icon: Users, path: "/connections" },
-  { label: "Messages", icon: MessageCircle, path: "/messages" },
-  { label: "Resources", icon: FileText, path: "/resources" },
-  { label: "Bookings", icon: CalendarCheck, path: "/bookings", hideFor: ["recruiter"] },
-  { label: "Profile", icon: UserCircle, path: "/profile" },
+  { label: "dashboard", icon: Layoutdashboard, path: "/dashboard" },
+  { label: "discover", icon: Compass, path: "/discover" },
+  { label: "connections", icon: Users, path: "/connections" },
+  { label: "messages", icon: MessageCircle, path: "/messages" },
+  { label: "resources", icon: FileText, path: "/resources" },
+  { label: "bookings", icon: CalendarCheck, path: "/bookings", hideFor: ["recruiter"] },
+  { label: "profile", icon: UserCircle, path: "/profile" },
 ];
 
-export default function DashboardLayout({ children, searchPlaceholder = "Search mentors by branch or skill…" }) {
+export default function dashboardlayout({ children, searchPlaceholder = "Search mentors by branch or skill…" }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout } = useauth();
 
   const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);

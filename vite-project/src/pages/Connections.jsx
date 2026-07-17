@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Users, Check, X, GraduationCap } from "lucide-react";
-import DashboardLayout from "../components/DashboardLayout";
-import { useAuth } from "../context/AuthContext";
+import dashboardlayout from "../components/dashboardlayout";
+import { useauth } from "../context/authcontext";
 import {
   respondToConnectionRequest,
-  getMyConnections,
+  getMyconnections,
   getPendingRequests,
   getSentRequests,
 } from "../api/connections";
@@ -18,8 +18,8 @@ function getOtherPerson(connection, myId) {
   return connection.requester?._id === myId ? connection.receiver : connection.requester;
 }
 
-export default function Connections() {
-  const { user } = useAuth();
+export default function connections() {
+  const { user } = useauth();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState("Active");
   const [list, setList] = useState([]);
@@ -32,7 +32,7 @@ export default function Connections() {
     setError("");
     try {
       let res;
-      if (activeTab === "Active") res = await getMyConnections();
+      if (activeTab === "Active") res = await getMyconnections();
       else if (activeTab === "Pending Requests") res = await getPendingRequests();
       else res = await getSentRequests();
 
@@ -62,9 +62,9 @@ export default function Connections() {
   }
 
   return (
-    <DashboardLayout>
+    <dashboardlayout>
       <h1 className="font-display text-3xl font-semibold" style={{ color: "var(--ms-ink)" }}>
-        Connections
+        connections
       </h1>
       <p className="text-sm mt-1" style={{ color: "var(--ms-ink-soft)" }}>
         Manage your mentorship connections and requests.
@@ -187,6 +187,6 @@ export default function Connections() {
           })
         )}
       </div>
-    </DashboardLayout>
+    </dashboardlayout>
   );
 }

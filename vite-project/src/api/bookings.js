@@ -10,4 +10,4 @@ export const bookSlot = (data) => api.post("/bookings/book", data);
 
 export const cancelBooking = (bookingId) => api.patch(`/bookings/${bookingId}/cancel`);
 
-export const getMyBookings = () => api.get("/bookings/my-bookings");
+export const getMybookings = () => api.get("/bookings/my-bookings");

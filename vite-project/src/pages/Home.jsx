@@ -9,8 +9,8 @@ import {
   Mail,
   Globe,
 } from "lucide-react";
-import DotGrid from "../components/DotGrid";
-import MentorPath from "../components/MentorPath";
+import dotgrid from "../components/dotgrid";
+import mentorpath from "../components/mentorpath";
 
 const features = [
   {
@@ -61,7 +61,7 @@ const testimonials = [
   },
 ];
 
-export default function Home() {
+export default function home() {
   return (
     <div style={{ backgroundColor: "var(--ms-bg)" }}>
       {/* Nav */}
@@ -86,7 +86,7 @@ export default function Home() {
 
       {/* Hero — gradient band with dot-grid texture */}
       <section className="relative overflow-hidden" style={{ background: "var(--ms-gradient)" }}>
-        <DotGrid className="absolute inset-0 w-full h-full" opacity={0.12} />
+        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.12} />
         <div className="relative max-w-6xl mx-auto px-8 pt-20 pb-24">
           <p className="font-mono text-xs tracking-widest uppercase mb-4" style={{ color: "var(--ms-amber)" }}>
             College ka apna mentorship platform
@@ -167,7 +167,7 @@ export default function Home() {
           })}
         </div>
 
-        <MentorPath className="w-full max-w-md h-12 mt-14 mx-auto" />
+        <mentorpath className="w-full max-w-md h-12 mt-14 mx-auto" />
       </section>
 
       {/* Testimonials */}
@@ -199,7 +199,7 @@ export default function Home() {
 
       {/* CTA band */}
       <section className="relative overflow-hidden" style={{ background: "var(--ms-gradient)" }}>
-        <DotGrid className="absolute inset-0 w-full h-full" opacity={0.1} />
+        <dotgrid className="absolute inset-0 w-full h-full" opacity={0.1} />
         <div className="relative max-w-6xl mx-auto px-8 py-16 text-center">
           <h2 className="font-display text-3xl font-semibold text-white">
             Ready to find your mentor?
@@ -231,7 +231,7 @@ export default function Home() {
             <ul className="space-y-2" style={{ color: "#9AA3B5" }}>
               <li>Find a mentor</li>
               <li>Book a session</li>
-              <li>Resources</li>
+              <li>resources</li>
             </ul>
           </div>
           <div>

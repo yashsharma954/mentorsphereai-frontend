@@ -5,13 +5,13 @@ export const uploadResource = (formData) =>
     headers: { "Content-Type": "multipart/form-data" },
   });
 
-export const getPublicResources = (params = {}) =>
+export const getPublicresources = (params = {}) =>
   api.get("/resources/public", { params });
 
 export const shareResourceWithUser = (resourceId, targetUserId) =>
   api.post(`/resources/${resourceId}/share`, { targetUserId });
 
-export const getSharedResources = () => api.get("/resources/shared");
+export const getSharedresources = () => api.get("/resources/shared");
 
 export const deleteResource = (resourceId) => api.delete(`/resources/${resourceId}`);
 
