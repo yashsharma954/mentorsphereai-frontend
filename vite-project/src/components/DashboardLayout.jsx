@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { useauth } from "../context/AuthContext";
 import { searchUsers } from "../api/auth";
-import { sendConnectionRequest } from "../api/Connections";
+import { sendConnectionRequest } from "../api/connections";
 import { getNotifications, markAsRead, markAllAsRead } from "../api/notifications";
 
 // Notification type ke hisaab se kis page pe le jaana hai
