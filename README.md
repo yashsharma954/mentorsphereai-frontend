@@ -80,4 +80,4 @@ npm run dev
 ---
 
 ## Author
-[Your Name]
+[Yash Sharma]
