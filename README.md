@@ -54,10 +54,7 @@ cd mentorsphere-frontend
 npm install
 ```
 
-Create a `.env` file in the root with:
-```
-VITE_API_BASE_URL=http://localhost:8000/api/v1
-```
+
 
 ```bash
 npm run dev
@@ -68,7 +65,7 @@ npm run dev
 ## 📸 Screenshots
 
 ### Home Page
-![Home](vite-project/src/assets/homepage.png)
+![Home](vite-project/src/assets/homepage2.png)
 
 ### Register
 ![Login](vite-project/src/assets/register.png)
